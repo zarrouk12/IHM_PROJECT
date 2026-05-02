@@ -1,0 +1,320 @@
+$gutter: .5rem; //for primeflex grid system
+
+html { scroll-behavior: smooth; }
+
+/* Full-page Trajecto layout (passager / admin / conducteur dashboards): hide global shell */
+body.trajecto-fullpage app-menu,
+body.trajecto-fullpage app-topbar,
+body.trajecto-fullpage app-breadcrumb,
+body.trajecto-fullpage app-rightpanel,
+body.trajecto-fullpage app-footer,
+body.trajecto-fullpage .layout-footer { display: none !important; }
+
+body.trajecto-fullpage .layout-main { margin-left: 0 !important; padding: 0 !important; }
+body.trajecto-fullpage .layout-content { padding: 0 !important; }
+body.trajecto-fullpage .layout-wrapper { background: #f0f2f7 !important; }
+
+/* Backward-compat alias for the old class name used by passenger dashboard */
+body.passager-fullpage app-menu,
+body.passager-fullpage app-topbar,
+body.passager-fullpage app-breadcrumb,
+body.passager-fullpage app-rightpanel,
+body.passager-fullpage app-footer,
+body.passager-fullpage .layout-footer { display: none !important; }
+body.passager-fullpage .layout-main { margin-left: 0 !important; padding: 0 !important; }
+body.passager-fullpage .layout-content { padding: 0 !important; }
+body.passager-fullpage .layout-wrapper { background: #f0f2f7 !important; }
+
+@import "../node_modules/primeng/resources/primeng.min.css";
+@import "../node_modules/primeflex/primeflex.scss";
+@import "../node_modules/primeicons/primeicons.css";
+@import "../node_modules/prismjs/themes/prism-coy.css";
+@import "../node_modules/@fullcalendar/daygrid/main.min.css";
+@import "../node_modules/@fullcalendar/timegrid/main.min.css";
+@import "assets/demo/flags/flags.css";
+@import "assets/demo/documentation.scss";
+
+:root {
+	/* Trajecto design system */
+	--primary: #1a2a5e;
+	--primary-dark: #0f1c45;
+	--primary-light: #EEF0FB;
+	--secondary: #1a7a45;
+	--secondary-light: #e6f9f0;
+	--danger: #E24B4A;
+	--danger-light: #FDECEC;
+	--warning: #c08400;
+	--warning-light: #FFF3CD;
+	--info: #3498DB;
+	--neutral: #6a7793;
+	--background: #f0f2f7;
+	--white: #FFFFFF;
+	--text-primary: #0f1d3d;
+	--text-secondary: #6a7793;
+	--border: #e2e6ef;
+
+	/* Legacy aliases kept for downstream components */
+	--app-font-family: 'Inter', 'Segoe UI', 'Tahoma', sans-serif;
+	--app-text: var(--text-primary);
+	--app-muted: var(--text-secondary);
+	--app-title: var(--text-primary);
+	--app-border: var(--border);
+	--app-surface: var(--white);
+	--app-surface-soft: var(--background);
+	--app-primary: var(--primary);
+	--app-primary-strong: var(--primary-dark);
+	--app-danger: var(--danger);
+	--app-focus: var(--primary);
+	--app-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	--app-radius: 8px;
+}
+
+html, body {
+	height: 100%;
+}
+
+html,
+body {
+	font-family: var(--app-font-family);
+	color: var(--text-primary);
+	background: var(--background);
+}
+
+/* Sticky footer base helper for non-layout pages */
+.trajecto-shell {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.trajecto-shell .main-content { flex: 1; }
+.trajecto-shell footer { margin-top: auto; }
+
+.layout-content {
+	color: var(--app-text);
+}
+
+.layout-content .p-card {
+	border-radius: var(--app-radius);
+	border: 1px solid var(--app-border);
+	box-shadow: var(--app-shadow);
+}
+
+.layout-content h1,
+.layout-content h2,
+.layout-content h3,
+.layout-content h4 {
+	color: var(--app-title);
+	letter-spacing: 0.01em;
+}
+
+.layout-content .p-inputtext,
+.layout-content .p-dropdown,
+.layout-content .p-inputnumber,
+.layout-content .p-inputtextarea,
+.layout-content .p-password-input,
+.layout-content .p-calendar {
+	border-radius: 10px;
+}
+
+.layout-content .p-button {
+	border-radius: 10px;
+}
+
+.layout-content .p-button:not(.p-button-text):not(.p-button-link) {
+	background: var(--app-primary);
+	border-color: var(--app-primary);
+}
+
+.layout-content .p-button:not(.p-button-text):not(.p-button-link):enabled:hover {
+	background: var(--app-primary-strong);
+	border-color: var(--app-primary-strong);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.p-button:focus-visible,
+.p-inputtext:focus-visible,
+.p-dropdown:focus-visible,
+.p-inputnumber:focus-visible,
+.p-inputtextarea:focus-visible,
+.p-password-input:focus-visible {
+	outline: 3px solid color-mix(in srgb, var(--app-focus) 28%, white);
+	outline-offset: 2px;
+}
+
+.entity-header span,
+.annonce-header p,
+.reservation-header p,
+.commentaire-header p,
+.note-header p,
+.dashboard-header p {
+	color: var(--app-muted);
+}
+
+.error {
+	color: var(--app-danger);
+}
+
+@media (max-width: 768px) {
+	.layout-content {
+		padding: 0.35rem;
+	}
+
+	.layout-content .p-card .p-card-body {
+		padding: 0.9rem;
+	}
+}
+
+/* ===== Trajecto layout overrides ===== */
+.trajecto-sidebar-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	text-decoration: none;
+	color: #FFFFFF;
+}
+
+.trajecto-sidebar-brand .app-name {
+	font-weight: 700;
+	font-size: 1.15rem;
+	letter-spacing: 0.01em;
+	color: #FFFFFF;
+}
+
+.trajecto-sidebar-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.15);
+	color: #FFFFFF;
+}
+
+/* Sticky footer in default layout */
+.layout-wrapper .layout-main {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.layout-wrapper .layout-main .layout-content {
+	flex: 1 0 auto;
+}
+
+.layout-wrapper .layout-main .layout-footer {
+	margin-top: auto;
+}
+
+/* ============================================================
+   Trajecto global theme - applied to entity pages (Reservations,
+   Commentaires, Notes, Annonces, Passagers...) using the global
+   shell. Aligns sidebar, topbar, badges, tables and buttons with
+   the Trajecto navy/green design system.
+   ============================================================ */
+
+/* --- Sidebar (app.menu) --- */
+.layout-wrapper .layout-sidebar,
+.layout-wrapper .layout-menu-container {
+	background: #1a2a5e !important;
+}
+.layout-wrapper .layout-menu li a {
+	color: rgba(255,255,255,0.85) !important;
+}
+.layout-wrapper .layout-menu li a:hover,
+.layout-wrapper .layout-menu li a.active-menuitem-routerlink {
+	color: #ffffff !important;
+	background: rgba(255,255,255,0.08) !important;
+}
+.layout-wrapper .layout-menu li a i { color: rgba(255,255,255,0.8) !important; }
+.layout-wrapper .layout-menu .menuitem-text { color: inherit !important; }
+.layout-wrapper .layout-menu li.active-menuitem > a { background: rgba(255,255,255,0.12) !important; color: #fff !important; }
+
+/* --- Topbar --- */
+.layout-wrapper .layout-topbar,
+.layout-wrapper .topbar {
+	background: #1a2a5e !important;
+	color: #ffffff !important;
+}
+.layout-wrapper .layout-topbar a,
+.layout-wrapper .layout-topbar i,
+.layout-wrapper .layout-topbar .topbar-button { color: #ffffff !important; }
+
+/* --- Global footer (when shell is shown) --- */
+.layout-footer { background: #1a2a5e !important; color: #ffffff !important; }
+.layout-footer a { color: #ffffff !important; }
+
+/* --- Status badges used across entity pages (.status-badge.status-xxx) --- */
+.status-badge {
+	display: inline-block;
+	padding: 0.25rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: capitalize;
+	background: #ECECEC;
+	color: #6a7793;
+}
+.status-badge.status-en_attente,
+.status-badge.status-pending     { background: #FFF3CD; color: #856404; }
+.status-badge.status-acceptee,
+.status-badge.status-actif,
+.status-badge.status-confirmee,
+.status-badge.status-active      { background: #e6f9f0; color: #1a7a45; }
+.status-badge.status-refusee,
+.status-badge.status-banni,
+.status-badge.status-rejected    { background: #FDECEC; color: #E24B4A; }
+.status-badge.status-annulee,
+.status-badge.status-archivee    { background: #ECECEC; color: #6a7793; }
+
+/* --- KPI cards in legacy dashboard pages (.kpi-card / .kpi-value) --- */
+.layout-content .kpi-card {
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	box-shadow: 0 1px 3px rgba(15, 29, 61, 0.06);
+}
+.layout-content .kpi-value { color: #1a7a45 !important; font-weight: 700; }
+.layout-content .dashboard-header h1 { color: #0f1d3d !important; }
+
+/* --- Generic dashboard / entity tables --- */
+.layout-content .dashboard-table,
+.layout-content .entity-table,
+.layout-content table.p-datatable-table {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.layout-content .dashboard-table th,
+.layout-content .entity-table th,
+.layout-content .p-datatable .p-datatable-thead > tr > th {
+	background: #f8f9fc !important;
+	color: #6a7793 !important;
+	font-weight: 600 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-size: 0.78rem !important;
+	border-bottom: 1px solid #e2e6ef !important;
+}
+.layout-content .dashboard-table td,
+.layout-content .entity-table td,
+.layout-content .p-datatable .p-datatable-tbody > tr > td {
+	border-bottom: 1px solid #eee !important;
+}
+.layout-content .p-datatable .p-datatable-tbody > tr:hover > td { background: #fafbfd !important; }
+
+/* --- Primary buttons across entity pages --- */
+.layout-content .p-button.p-button-success,
+.layout-content .p-button.p-button-success:not(:disabled):not(.p-disabled):hover {
+	background: #1a7a45 !important;
+	border-color: #1a7a45 !important;
+	color: #ffffff !important;
+}
+.layout-content .p-button.p-button-danger,
+.layout-content .p-button.p-button-danger:not(:disabled):not(.p-disabled):hover {
+	background: #E24B4A !important;
+	border-color: #E24B4A !important;
+}

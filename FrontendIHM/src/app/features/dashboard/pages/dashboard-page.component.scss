@@ -1,0 +1,40 @@
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    color: #15344f;
+}
+
+.dashboard-header p {
+    margin-top: 0.4rem;
+    color: #4e6f8f;
+}
+
+:host ::ng-deep .kpi-card .p-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.kpi-value {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #0b6d4f;
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.dashboard-loading {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

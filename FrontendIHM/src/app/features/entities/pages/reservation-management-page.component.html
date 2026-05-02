@@ -1,0 +1,113 @@
+<div class="reservation-page">
+    <p-card>
+        <ng-template pTemplate="header">
+            <div class="reservation-header">
+                <div>
+                    <h2>Reservations</h2>
+                    <p>Gestion de vos réservations</p>
+                </div>
+                <button *ngIf="isPassager || isAdmin" pButton type="button" icon="pi pi-plus" label="Nouvelle reservation" (click)="openCreateDialog()"></button>
+            </div>
+        </ng-template>
+
+        <p-message *ngIf="apiMessage" severity="success" [text]="apiMessage"></p-message>
+        <p-message *ngIf="apiError" severity="error" [text]="apiError"></p-message>
+
+        <p-table
+            [value]="reservations"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [rows]="10"
+            [loading]="loading"
+            [rowHover]="true"
+        >
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Trajet</th>
+                    <th>Conducteur</th>
+                    <th>Passager</th>
+                    <th>Places</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-reservation>
+                <tr>
+                    <td>{{ reservation.annonce ? annonceLabel(reservation.annonce) : reservation.annonce_id }}</td>
+                    <td>{{ reservation.annonce?.conducteur ? conducteurLabel(reservation.annonce.conducteur) : '—' }}</td>
+                    <td>{{ reservation.passager ? conducteurLabel(reservation.passager) : reservation.passager_id }}</td>
+                    <td>{{ reservation.nb_places_reservees }}</td>
+                    <td>
+                        <span class="status-chip" [class]="'status-' + reservation.statut">{{ statutLabel(reservation.statut) }}</span>
+                    </td>
+                    <td class="actions-col">
+                        <button *ngIf="canAcceptOrRefuse(reservation)" pButton type="button" icon="pi pi-check" label="Accepter" class="p-button-sm p-button-success btn-accepter" (click)="accepter(reservation)"></button>
+                        <button *ngIf="canAcceptOrRefuse(reservation)" pButton type="button" icon="pi pi-times" label="Refuser" class="p-button-sm p-button-danger p-button-outlined btn-refuser" (click)="refuser(reservation)"></button>
+                        <button *ngIf="isAdmin" pButton type="button" icon="pi pi-pencil" class="p-button-text" pTooltip="Modifier" (click)="openEditDialog(reservation)"></button>
+                        <button *ngIf="isAdmin || isPassager" pButton type="button" icon="pi pi-trash" class="p-button-text p-button-danger" pTooltip="Supprimer" [disabled]="deleting" (click)="deleteReservation(reservation)"></button>
+                    </td>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="6">Aucune reservation disponible.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+
+    <p-dialog
+        [(visible)]="dialogVisible"
+        [style]="{width: 'min(680px, 96vw)'}"
+        [modal]="true"
+        [draggable]="false"
+        [resizable]="false"
+        [closable]="!saving"
+        [header]="editingReservationId ? 'Modifier reservation' : 'Nouvelle reservation'"
+        (onHide)="closeDialog()"
+    >
+        <form [formGroup]="form" class="reservation-form" novalidate>
+            <div class="grid">
+                <div class="col-12 field">
+                    <label for="annonce_id">Trajet</label>
+                    <p-dropdown
+                        inputId="annonce_id"
+                        formControlName="annonce_id"
+                        [options]="annonces"
+                        optionValue="id"
+                        placeholder="Selectionner un trajet"
+                        [showClear]="true"
+                    >
+                        <ng-template pTemplate="item" let-item>
+                            <span>{{ annonceLabel(item) }}</span>
+                        </ng-template>
+                        <ng-template pTemplate="selectedItem" let-item>
+                            <span *ngIf="item">{{ annonceLabel(item) }}</span>
+                        </ng-template>
+                    </p-dropdown>
+                    <small class="error" *ngIf="fieldError('annonce_id')">{{ fieldError('annonce_id') }}</small>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label>Conducteur</label>
+                    <input type="text" pInputText [value]="conducteurLabel(selectedAnnonce()?.conducteur)" disabled readonly />
+                    <small class="text-muted">Déduit automatiquement du trajet sélectionné.</small>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="nb_places">Nombre de places</label>
+                    <p-inputNumber inputId="nb_places" formControlName="nb_places" [min]="1" [max]="maxPlaces()"></p-inputNumber>
+                    <small class="text-muted">Maximum disponible : {{ maxPlaces() }}</small>
+                    <small class="error" *ngIf="fieldError('nb_places')">{{ fieldError('nb_places') }}</small>
+                </div>
+            </div>
+        </form>
+
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
+            <button pButton type="button" label="Enregistrer" [loading]="saving" [disabled]="saving" (click)="saveReservation()"></button>
+        </ng-template>
+    </p-dialog>
+</div>

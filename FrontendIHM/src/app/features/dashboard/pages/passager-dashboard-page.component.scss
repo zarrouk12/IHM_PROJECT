@@ -1,0 +1,391 @@
+/* ===================== PAGE WRAPPER ===================== */
+:host {
+    display: block;
+    background: #f0f2f7;
+    min-height: 100vh;
+}
+
+.passager-page {
+    background: #f0f2f7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===================== NAVBAR ===================== */
+.passager-navbar {
+    height: 56px;
+    background: #1a2a5e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.nav-brand .nav-brand-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+}
+
+.nav-brand svg {
+    width: 18px;
+    height: 18px;
+    fill: #ffffff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+.nav-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-flag {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nav-user {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.nav-user:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1a7a45;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-user-name {
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.nav-user-caret {
+    color: #ffffff;
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+.nav-user-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 180px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    z-index: 60;
+}
+
+.nav-user-menu button {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 0.7rem 0.95rem;
+    text-align: left;
+    color: #0f1d3d;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.nav-user-menu button:hover {
+    background: #f0f2f7;
+}
+
+/* ===================== BREADCRUMB BAR ===================== */
+.passager-breadcrumb {
+    background: #f0f2f7;
+    color: #888;
+    font-size: 13px;
+    padding: 0.55rem 1.75rem;
+    border-bottom: 1px solid #e6e9f1;
+}
+
+/* ===================== TOP ACTION ===================== */
+.top-action-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1.1rem 1.75rem 0;
+}
+
+.btn-find-trip {
+    background: #1a2a5e;
+    border: none;
+    color: #ffffff;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-find-trip:hover {
+    background: #0f1c45;
+}
+
+/* ===================== CONTENT ===================== */
+.passager-content {
+    flex: 1;
+    padding: 1.25rem 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.passager-header h1 {
+    margin: 0;
+    color: #0f1d3d;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.passager-header p {
+    margin: 0.3rem 0 0;
+    color: #6a7793;
+    font-size: 0.92rem;
+}
+
+/* ===================== KPI CARDS ===================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 540px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+}
+
+.kpi-tile {
+    background: #ffffff;
+    border: 0.5px solid #e2e6ef;
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.kpi-tile h3 {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6a7793;
+}
+
+.kpi-tile .kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.kpi-tile.kpi-pending .kpi-value { color: #1a2a5e; }
+.kpi-tile.kpi-accepted .kpi-value { color: #1a7a45; }
+.kpi-tile.kpi-refused .kpi-value { color: #E24B4A; }
+.kpi-tile.kpi-cancelled .kpi-value { color: #888888; }
+
+/* ===================== RESERVATIONS CARD ===================== */
+.reservations-card {
+    background: #ffffff;
+    border: 0.5px solid #e2e6ef;
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+}
+
+.reservations-card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f1d3d;
+}
+
+.reservations-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reservations-table thead th {
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    color: #8892a4;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 0.5px solid #eee;
+    letter-spacing: 0.04em;
+}
+
+.reservations-table tbody td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9rem;
+    color: #2d3a55;
+    border-bottom: 0.5px solid #eee;
+    vertical-align: middle;
+}
+
+.reservations-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-pill.status-confirmee,
+.status-pill.status-acceptee {
+    background: #e6f9f0;
+    color: #1a7a45;
+}
+
+.status-pill.status-en_attente {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.status-pill.status-refusee {
+    background: #FDECEC;
+    color: #E24B4A;
+}
+
+.status-pill.status-annulee {
+    background: #ECECEC;
+    color: #888888;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #E24B4A;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-cancel:hover {
+    background: #FDECEC;
+}
+
+.btn-cancel:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.empty-text {
+    color: #6a7793;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.api-error {
+    color: #E24B4A;
+    font-size: 0.88rem;
+    margin: 0 0 0.75rem;
+}
+
+/* ===================== FOOTER ===================== */
+.passager-footer {
+    background: #1a2a5e;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+}
+
+/* ===================== LOADING ===================== */
+.passager-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+}

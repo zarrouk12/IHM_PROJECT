@@ -1,0 +1,340 @@
+<div class="public-home-page">
+
+    <!-- ===================== NAVBAR ===================== -->
+    <app-trajecto-navbar *ngIf="!insideShell"></app-trajecto-navbar>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero-section">
+        <!-- Décor 3D animé en arrière-plan -->
+        <div class="hero-bg-decor" aria-hidden="true">
+            <span class="blob blob-1"></span>
+            <span class="blob blob-2"></span>
+            <span class="blob blob-3"></span>
+            <span class="floating-shape shape-ring"></span>
+        </div>
+
+        <div class="hero-copy reveal-up">
+            <span class="hero-eyebrow">🚗 Nouveau · Communauté Trajecto</span>
+            <h1> Covoiturage ? <br/><span class="highlight">Trajecto</span> vous emmène où vous voulez.</h1>
+            <p>Consultez librement les annonces, filtrez par région et date, puis connectez-vous uniquement au moment de réserver.</p>
+        </div>
+        <div class="hero-illustration tilt-card reveal-up reveal-delay-1">
+            <div class="tilt-inner">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=80" alt="Route en Tunisie" />
+                <span class="hero-glow"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SEARCH BAR ===================== -->
+    <section class="search-section">
+        <form [formGroup]="filtersForm" class="search-bar" (ngSubmit)="search()">
+            <div class="search-field">
+                <i class="pi pi-circle-on field-icon"></i>
+                <div class="field-content">
+                    <label for="ville_depart">Départ</label>
+                    <p-dropdown
+                        inputId="ville_depart"
+                        formControlName="ville_depart"
+                        [options]="regionOptions"
+                        optionLabel="label"
+                        optionValue="value"
+                        placeholder="Ville de départ"
+                        [filter]="true"
+                        [showClear]="true"
+                    ></p-dropdown>
+                </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-field">
+                <i class="pi pi-map-marker field-icon"></i>
+                <div class="field-content">
+                    <label for="ville_destination">Destination</label>
+                    <p-dropdown
+                        inputId="ville_destination"
+                        formControlName="ville_destination"
+                        [options]="regionOptions"
+                        optionLabel="label"
+                        optionValue="value"
+                        placeholder="Ville d'arrivée"
+                        [filter]="true"
+                        [showClear]="true"
+                    ></p-dropdown>
+                </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-field">
+                <i class="pi pi-calendar field-icon"></i>
+                <div class="field-content">
+                    <label for="date">Date</label>
+                    <input id="date" type="date" pInputText formControlName="date" />
+                </div>
+            </div>
+
+            <div class="search-actions">
+                <button pButton type="submit" label="Rechercher" [loading]="loading" class="search-submit"></button>
+                <button pButton type="button" label="Réinitialiser" class="p-button-text search-reset" (click)="resetFilters()"></button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ===================== MESSAGES ===================== -->
+    <div class="messages-zone">
+        <p-message *ngIf="apiMessage" severity="success" [text]="apiMessage"></p-message>
+        <p-message *ngIf="apiError" severity="error" [text]="apiError"></p-message>
+        <p-message *ngIf="reservationError" severity="warn" [text]="reservationError"></p-message>
+    </div>
+
+    <!-- ===================== TRAJETS ===================== -->
+    <section class="trajets-section" id="trajets">
+        <header class="section-header">
+            <h2>Les meilleurs trajets en Tunisie</h2>
+            <p>Découvrez les annonces publiées par notre communauté de conducteurs.</p>
+        </header>
+
+        <div *ngIf="!loading; else loadingState">
+            <div class="annonces-grid">
+                <article class="annonce-card tilt-card reveal-up" *ngFor="let annonce of annonces; trackBy: trackByAnnonceId; let i = index" [style.animation-delay.ms]="i * 80">
+                    <div class="annonce-top">
+                        <span class="route">{{ annonce.ville_depart }} → {{ annonce.ville_destination }}</span>
+                        <span class="status" [class]="'status-' + annonce.statut">{{ annonce.statut }}</span>
+                    </div>
+
+                    <div class="annonce-body">
+                        <div>
+                            <strong>Départ</strong>
+                            <p>{{ annonce.date_heure | date:'fullDate' }} à {{ annonce.date_heure | date:'shortTime' }}</p>
+                        </div>
+                        <div>
+                            <strong>Places</strong>
+                            <p>{{ annonce.nb_places }} disponibles</p>
+                        </div>
+                        <div>
+                            <strong>Prix</strong>
+                            <p>{{ annonce.prix_par_place | number:'1.2-3' }} TND / place</p>
+                        </div>
+                        <div>
+                            <strong>Conditions</strong>
+                            <p>{{ annonce.conditions }}</p>
+                        </div>
+                    </div>
+
+                    <div class="annonce-actions">
+                        <button
+                            pButton
+                            type="button"
+                            icon="pi pi-info-circle"
+                            label="Détails"
+                            class="p-button-outlined"
+                            (click)="openDetails(annonce)"
+                        ></button>
+                        <button
+                            pButton
+                            type="button"
+                            label="Réserver"
+                            [disabled]="annonce.statut !== 'ouverte'"
+                            (click)="reserve(annonce)"
+                        ></button>
+                    </div>
+                </article>
+
+                <div class="empty-state" *ngIf="!annonces.length">
+                    <h3>Aucune annonce disponible</h3>
+                    <p>Essayez un autre couple de villes ou une autre date.</p>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #loadingState>
+            <div class="loading-state">Chargement des annonces...</div>
+        </ng-template>
+    </section>
+
+    <!-- ===================== "ON Y VA COMMENT" ===================== -->
+    <section class="how-section" id="comment-ca-marche">
+        <h2>On y va comment&nbsp;?</h2>
+        <div class="how-grid">
+            <article class="how-card flip-3d reveal-up">
+                <i class="pi pi-car"></i>
+                <div>
+                    <h3>Covoiturage</h3>
+                    <p>Allez partout, à prix mini.</p>
+                </div>
+            </article>
+            <article class="how-card flip-3d reveal-up reveal-delay-1">
+                <i class="pi pi-map"></i>
+                <div>
+                    <h3>Itinéraires variés</h3>
+                    <p>Plus de destinations à petit prix.</p>
+                </div>
+            </article>
+            <article class="how-card flip-3d reveal-up reveal-delay-2">
+                <i class="pi pi-shield"></i>
+                <div>
+                    <h3>En toute confiance</h3>
+                    <p>Profils vérifiés et avis communautaires.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== AIDE ===================== -->
+    <section class="aide-section" id="aide">
+        <h2>Besoin d'aide&nbsp;?</h2>
+        <div class="aide-grid">
+            <article class="aide-card tilt-card reveal-up">
+                <i class="pi pi-question-circle"></i>
+                <h3>FAQ</h3>
+                <p>Retrouvez les réponses aux questions les plus fréquentes sur Trajecto.</p>
+            </article>
+            <article class="aide-card tilt-card reveal-up reveal-delay-1">
+                <i class="pi pi-envelope"></i>
+                <h3>Nous contacter</h3>
+                <p>Écrivez-nous à contact&#64;trajecto.tn pour toute demande spécifique.</p>
+            </article>
+            <article class="aide-card tilt-card reveal-up reveal-delay-2">
+                <i class="pi pi-shield"></i>
+                <h3>Sécurité</h3>
+                <p>Tous les profils sont vérifiés et chaque trajet est encadré par notre équipe.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== DIALOGS (inchangés) ===================== -->
+    <p-dialog
+        [visible]="reservationDialogVisible"
+        [modal]="true"
+        [closable]="!reserving"
+        [dismissableMask]="!reserving"
+        [style]="{width: '30rem', maxWidth: '95vw'}"
+        [header]="selectedAnnonce ? ('Réservation vers ' + selectedAnnonce.ville_destination) : 'Réservation'"
+        (onHide)="closeReservationDialog()"
+    >
+        <form [formGroup]="reservationForm" class="reservation-form" novalidate>
+            <p class="reservation-summary" *ngIf="selectedAnnonce">
+                Trajet {{ selectedAnnonce.ville_depart }} → {{ selectedAnnonce.ville_destination }} le {{ selectedAnnonce.date_heure | date:'short' }}.
+            </p>
+
+            <div class="field">
+                <label for="nb_places">Nombre de places</label>
+                <input id="nb_places" type="number" min="1" pInputText formControlName="nb_places" />
+                <small class="error" *ngIf="fieldError('nb_places')">{{ fieldError('nb_places') }}</small>
+            </div>
+
+            <p-message *ngIf="reservationError" severity="error" [text]="reservationError"></p-message>
+
+            <div class="dialog-actions">
+                <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="reserving" (click)="closeReservationDialog()"></button>
+                <button pButton type="button" label="Confirmer" [loading]="reserving" [disabled]="reserving" (click)="confirmReservation()"></button>
+            </div>
+        </form>
+    </p-dialog>
+
+    <p-dialog
+        [(visible)]="detailsDialogVisible"
+        [modal]="true"
+        [dismissableMask]="true"
+        styleClass="trip-details-dialog"
+        [style]="{width: '36rem', maxWidth: '95vw'}"
+        [header]="detailsAnnonce ? ('Détails du trajet ' + detailsAnnonce.ville_depart + ' → ' + detailsAnnonce.ville_destination) : 'Détails du trajet'"
+    >
+        <div class="trip-details" *ngIf="detailsAnnonce">
+            <!-- Bandeau itinéraire -->
+            <div class="trip-route-banner">
+                <div class="trip-city">
+                    <span class="trip-city-dot start"></span>
+                    <div>
+                        <small>Départ</small>
+                        <strong>{{ detailsAnnonce.ville_depart }}</strong>
+                    </div>
+                </div>
+                <div class="trip-route-line">
+                    <i class="pi pi-arrow-right"></i>
+                </div>
+                <div class="trip-city">
+                    <span class="trip-city-dot end"></span>
+                    <div>
+                        <small>Arrivée</small>
+                        <strong>{{ detailsAnnonce.ville_destination }}</strong>
+                    </div>
+                </div>
+                <span class="trip-status-pill" [class]="'status-' + detailsAnnonce.statut">{{ detailsAnnonce.statut }}</span>
+            </div>
+
+            <!-- Grille d'infos -->
+            <div class="trip-info-grid">
+                <div class="trip-info-card">
+                    <span class="trip-info-icon"><i class="pi pi-calendar"></i></span>
+                    <div>
+                        <small>Date</small>
+                        <strong>{{ detailsAnnonce.date_heure | date:'fullDate' }}</strong>
+                    </div>
+                </div>
+                <div class="trip-info-card">
+                    <span class="trip-info-icon"><i class="pi pi-clock"></i></span>
+                    <div>
+                        <small>Heure de départ</small>
+                        <strong>{{ detailsAnnonce.date_heure | date:'shortTime' }}</strong>
+                    </div>
+                </div>
+                <div class="trip-info-card">
+                    <span class="trip-info-icon"><i class="pi pi-users"></i></span>
+                    <div>
+                        <small>Places disponibles</small>
+                        <strong>{{ detailsAnnonce.nb_places }}</strong>
+                    </div>
+                </div>
+                <div class="trip-info-card highlight">
+                    <span class="trip-info-icon"><i class="pi pi-tag"></i></span>
+                    <div>
+                        <small>Prix par place</small>
+                        <strong>{{ detailsAnnonce.prix_par_place | number:'1.2-3' }} TND</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloc conducteur -->
+            <div class="trip-driver-card" *ngIf="detailsAnnonce.conducteur">
+                <span class="trip-driver-avatar">
+                    {{ (detailsAnnonce.conducteur?.nom || detailsAnnonce.conducteur?.user?.name || '?') | slice:0:1 }}
+                </span>
+                <div class="trip-driver-info">
+                    <small>Votre conducteur</small>
+                    <strong>{{ detailsAnnonce.conducteur?.nom || detailsAnnonce.conducteur?.user?.name || 'Non communiqué' }}</strong>
+                    <a *ngIf="detailsAnnonce.conducteur?.telephone"
+                       class="trip-driver-phone"
+                       [href]="'tel:' + detailsAnnonce.conducteur.telephone">
+                        <i class="pi pi-phone"></i> {{ detailsAnnonce.conducteur.telephone }}
+                    </a>
+                </div>
+            </div>
+
+            <!-- Conditions -->
+            <div class="trip-conditions" *ngIf="detailsAnnonce.conditions">
+                <span class="trip-conditions-icon"><i class="pi pi-info-circle"></i></span>
+                <div>
+                    <small>Conditions du trajet</small>
+                    <p>{{ detailsAnnonce.conditions }}</p>
+                </div>
+            </div>
+        </div>
+
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="Fermer" class="p-button-text" (click)="closeDetailsDialog()"></button>
+            <button
+                pButton
+                type="button"
+                label="Réserver"
+                icon="pi pi-check"
+                [disabled]="!detailsAnnonce || detailsAnnonce.statut !== 'ouverte'"
+                (click)="reserveFromDetails()"
+            ></button>
+        </ng-template>
+    </p-dialog>
+
+    <app-trajecto-footer *ngIf="!insideShell"></app-trajecto-footer>
+</div>

@@ -1,0 +1,125 @@
+<div class="auth-page">
+    <!-- Décor 3D animé global -->
+    <div class="auth-bg-decor" aria-hidden="true">
+        <span class="auth-blob auth-blob-1"></span>
+        <span class="auth-blob auth-blob-2"></span>
+        <span class="auth-blob auth-blob-3"></span>
+        <span class="auth-ring"></span>
+    </div>
+
+    <aside class="auth-hero auth-reveal-left">
+        <a class="auth-brand" routerLink="/" aria-label="Retour à l'accueil Trajecto">
+            <span class="auth-brand-icon" aria-hidden="true">T</span>
+            <span class="auth-brand-text">
+                <span class="auth-brand-name">Trajecto</span>
+                <span class="auth-brand-tagline">Covoiturage</span>
+            </span>
+        </a>
+
+        <div class="auth-hero-content">
+            <h1 class="auth-hero-title">Trajecto</h1>
+            <h2 class="auth-hero-subtitle">
+                Voyagez ensemble,<br/>
+                <span class="accent">économisez</span> plus.
+            </h2>
+            <p class="auth-hero-text">
+                Trajecto connecte les conducteurs et passagers pour des trajets plus économiques, conviviaux et écologiques.
+            </p>
+
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <span class="auth-feature-icon green"><i class="pi pi-check-circle"></i></span>
+                    <strong>Économique</strong>
+                    <small>Réduisez vos frais de trajet</small>
+                </div>
+                <div class="auth-feature">
+                    <span class="auth-feature-icon blue"><i class="pi pi-users"></i></span>
+                    <strong>Convivial</strong>
+                    <small>Rencontrez et voyagez ensemble</small>
+                </div>
+                <div class="auth-feature">
+                    <span class="auth-feature-icon teal"><i class="pi pi-globe"></i></span>
+                    <strong>Écologique</strong>
+                    <small>Moins d'émissions, plus d'impact</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-trust">
+            <div class="auth-trust-avatars">
+                <span class="auth-trust-avatar">A</span>
+                <span class="auth-trust-avatar">M</span>
+                <span class="auth-trust-avatar">S</span>
+            </div>
+            <div class="auth-trust-text">
+                <strong>Rejoignez des milliers d'utilisateurs</strong>
+                <small>et partagez vos trajets dès aujourd'hui !</small>
+                <div class="auth-trust-rating">
+                    <i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i>
+                    <span>4.8 / 5</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <p-card styleClass="auth-card auth-card-3d auth-reveal-right">
+        <ng-template pTemplate="header">
+            <div class="auth-card-header">
+                <a class="auth-card-brand-row" routerLink="/" aria-label="Retour à l'accueil Trajecto">
+                    <span class="auth-card-brand-icon" aria-hidden="true">T</span>
+                    <div class="auth-card-brand">
+                        <span class="auth-card-brand-name">Trajecto</span>
+                        <span class="auth-card-brand-tagline">Covoiturage</span>
+                    </div>
+                </a>
+                <h2>Bienvenue sur Trajecto</h2>
+                <span>Connectez-vous à votre compte</span>
+            </div>
+        </ng-template>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form" novalidate>
+            <div class="field">
+                <label for="email">Adresse e-mail</label>
+                <span class="p-input-icon-left">
+                    <i class="pi pi-envelope"></i>
+                    <input id="email" type="email" pInputText formControlName="email" autocomplete="email"
+                           placeholder="exemple@email.com" />
+                </span>
+                <small class="error" *ngIf="fieldError('email')">{{ fieldError('email') }}</small>
+            </div>
+
+            <div class="field">
+                <label for="mot_de_passe">Mot de passe</label>
+                <span class="p-input-icon-left auth-password-icon">
+                    <i class="pi pi-lock"></i>
+                    <p-password
+                        inputId="mot_de_passe"
+                        formControlName="mot_de_passe"
+                        [toggleMask]="true"
+                        [feedback]="false"
+                        [inputStyle]="{width: '100%'}"
+                        [style]="{width: '100%'}"
+                        autocomplete="current-password"
+                        placeholder="Votre mot de passe"
+                    ></p-password>
+                </span>
+                <small class="error" *ngIf="fieldError('mot_de_passe')">{{ fieldError('mot_de_passe') }}</small>
+            </div>
+
+            <div class="auth-row-end">
+                <a class="auth-link auth-link-muted" href="#" (click)="$event.preventDefault()">Mot de passe oublié ?</a>
+            </div>
+
+            <p-message *ngIf="infoMessage" severity="success" [text]="infoMessage"></p-message>
+            <p-message *ngIf="apiError" severity="error" [text]="apiError"></p-message>
+
+            <button type="submit" pButton [loading]="loading" [disabled]="loading" label="Se connecter"
+                    icon="pi pi-arrow-right" iconPos="right" class="auth-submit-btn"></button>
+
+            <div class="auth-footer-link">
+                Pas encore de compte ?
+                <a class="auth-link" routerLink="/auth/register" [queryParams]="registerQueryParams">S'inscrire</a>
+            </div>
+        </form>
+    </p-card>
+</div>

@@ -1,0 +1,36 @@
+<div class="dashboard-page">
+    <header class="dashboard-header">
+        <h1>Bonjour {{ welcomeName }}</h1>
+        <p>Vue de pilotage Trajecto connectée au backend Laravel</p>
+    </header>
+
+    <div class="grid" *ngIf="!loading; else dashboardLoading">
+        <div class="col-12 md:col-6">
+            <p-card styleClass="kpi-card">
+                <h2>Annonces actives</h2>
+                <span class="kpi-value">{{ annoncesCount }}</span>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-6">
+            <p-card styleClass="kpi-card">
+                <h2>Reservations</h2>
+                <span class="kpi-value">{{ reservationsCount }}</span>
+            </p-card>
+        </div>
+        <div class="col-12">
+            <p-card>
+                <h3>Actions rapides</h3>
+                <div class="quick-actions">
+                    <button pButton type="button" label="Consulter les annonces" class="p-button-outlined" routerLink="/entities/annonces"></button>
+                    <button pButton type="button" label="Consulter les reservations" class="p-button-outlined" routerLink="/entities/reservations"></button>
+                </div>
+            </p-card>
+        </div>
+    </div>
+
+    <ng-template #dashboardLoading>
+        <div class="dashboard-loading">
+            <p-progressSpinner strokeWidth="4" ariaLabel="Chargement dashboard"></p-progressSpinner>
+        </div>
+    </ng-template>
+</div>

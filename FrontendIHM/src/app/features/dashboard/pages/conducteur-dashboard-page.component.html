@@ -1,0 +1,81 @@
+<div class="trajecto-page">
+    <div class="trajecto-breadcrumb">Espace conducteur &nbsp;/&nbsp; Tableau de bord</div>
+
+    <div class="top-action-row">
+        <a class="btn-find-trip" routerLink="/entities/annonces">
+            <i class="pi pi-list"></i> G&eacute;rer mes annonces
+        </a>
+    </div>
+
+    <div class="trajecto-content">
+        <header class="trajecto-page-header">
+            <div>
+                <h1>Bonjour {{ welcomeName }}</h1>
+                <p>Pilotage de vos annonces et de vos r&eacute;servations</p>
+            </div>
+        </header>
+
+        <ng-container *ngIf="!loading; else dashLoading">
+            <div class="kpi-grid">
+                <div class="kpi-tile kpi-pending">
+                    <h3>Mes annonces</h3>
+                    <span class="kpi-value">{{ totalAnnonces }}</span>
+                </div>
+                <div class="kpi-tile kpi-accepted">
+                    <h3>R&eacute;servations re&ccedil;ues</h3>
+                    <span class="kpi-value">{{ totalReservations }}</span>
+                </div>
+                <div class="kpi-tile kpi-accepted">
+                    <h3>R&eacute;servations accept&eacute;es</h3>
+                    <span class="kpi-value">{{ totalAcceptees }}</span>
+                </div>
+            </div>
+
+            <section class="trajecto-card">
+                <h2>R&eacute;servations en attente</h2>
+                <p *ngIf="apiError" class="api-error">{{ apiError }}</p>
+                <p *ngIf="reservationsEnAttente.length === 0 && !apiError" class="empty-text">Aucune r&eacute;servation en attente.</p>
+                <table *ngIf="reservationsEnAttente.length" class="trajecto-table">
+                    <thead>
+                        <tr>
+                            <th>Trajet</th>
+                            <th>Date d&eacute;part</th>
+                            <th>Places</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let r of reservationsEnAttente">
+                            <td>
+                                <ng-container *ngIf="r.annonce; else noAnn">
+                                    {{ r.annonce.ville_depart }} &rarr; {{ r.annonce.ville_destination }}
+                                </ng-container>
+                                <ng-template #noAnn>Trajet #{{ r.annonce_id }}</ng-template>
+                            </td>
+                            <td>{{ r.annonce?.date_heure | date:'dd/MM/yyyy HH:mm' }}</td>
+                            <td>{{ r.nb_places_reservees }}</td>
+                            <td class="actions-cell">
+                                <button type="button" class="btn-action btn-success"
+                                        [disabled]="actionLoadingId === r.id"
+                                        (click)="accepter(r)">
+                                    <i class="pi pi-check"></i> Accepter
+                                </button>
+                                <button type="button" class="btn-action btn-danger"
+                                        [disabled]="actionLoadingId === r.id"
+                                        (click)="refuser(r)">
+                                    <i class="pi pi-times"></i> Refuser
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </ng-container>
+
+        <ng-template #dashLoading>
+            <div class="trajecto-loading">
+                <p-progressSpinner strokeWidth="4" ariaLabel="Chargement"></p-progressSpinner>
+            </div>
+        </ng-template>
+    </div>
+</div>

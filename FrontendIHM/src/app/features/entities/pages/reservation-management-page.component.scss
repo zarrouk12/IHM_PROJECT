@@ -1,0 +1,195 @@
+.reservation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem 0;
+}
+
+.reservation-header h2 {
+    margin: 0;
+    color: #15344f;
+}
+
+.reservation-header p {
+    margin: 0.3rem 0 0;
+    color: #4f6f8f;
+}
+
+.actions-col {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+:host ::ng-deep .actions-col .btn-accepter.p-button {
+    background: linear-gradient(135deg, #14a35a, #11b685);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(17, 182, 133, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+:host ::ng-deep .actions-col .btn-accepter.p-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 8px 18px rgba(17, 182, 133, 0.35);
+}
+
+:host ::ng-deep .actions-col .btn-refuser.p-button {
+    background: #ffffff;
+    border: 1px solid #e0a3aa;
+    color: #b3261e;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+:host ::ng-deep .actions-col .btn-refuser.p-button:hover {
+    background: linear-gradient(135deg, #d93025, #b3261e);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.status-chip {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #e7eef7;
+    color: #244665;
+}
+
+.status-en_attente {
+    background: #fff4db;
+    color: #7e4c00;
+}
+
+.status-confirmee {
+    background: #e3f4ea;
+    color: #14633c;
+}
+
+.status-annulee {
+    background: #fbe7ea;
+    color: #8a1f1f;
+}
+
+.reservation-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.reservation-form label {
+    font-weight: 600;
+    color: #15344f;
+}
+
+.reservation-form .error {
+    color: #b42318;
+}
+
+@media (max-width: 768px) {
+    .reservation-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actions-col {
+        min-width: 90px;
+    }
+}
+
+/* === POLISH UPGRADE ===================================================== */
+.reservation-page {
+    background:
+        radial-gradient(900px 500px at -10% -10%, rgba(26, 42, 94, 0.06), transparent 60%),
+        radial-gradient(700px 400px at 110% 110%, rgba(17, 182, 133, 0.06), transparent 60%),
+        #f0f2f7;
+    min-height: 100vh;
+    padding: 1.5rem;
+    animation: pageFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pageFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.reservation-header h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0f1d3d, #11b685);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    position: relative;
+    padding-bottom: 0.4rem;
+}
+.reservation-header h2::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 42px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, #1a2a5e, #11b685);
+}
+
+:host ::ng-deep .reservation-page .p-card {
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 29, 61, 0.08);
+    border: 1px solid #e2e6ef;
+    overflow: hidden;
+}
+:host ::ng-deep .reservation-page .p-datatable .p-datatable-thead > tr > th {
+    background: linear-gradient(180deg, #f8f9fc, #eef1f7);
+    color: #6a7793;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+}
+:host ::ng-deep .reservation-page .p-datatable .p-datatable-tbody > tr:hover {
+    background: #f3f7ff !important;
+}
+
+.status-chip {
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+.status-chip:hover { transform: translateY(-1px); }
+
+@keyframes pendingPulse {
+    0%, 100% { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05), 0 0 0 0 rgba(245, 183, 61, 0.5); }
+    50%      { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05), 0 0 0 6px rgba(245, 183, 61, 0); }
+}
+.status-en_attente {
+    background: linear-gradient(135deg, #fff4db, #ffe9b0);
+    animation: pendingPulse 2.4s ease-in-out infinite;
+}
+.status-confirmee { background: linear-gradient(135deg, #e3f4ea, #d1f0e0); }
+.status-annulee   { background: linear-gradient(135deg, #fbe7ea, #f6cdd2); }
+
+:host ::ng-deep .reservation-page .p-button:not(.p-button-text):not(.p-button-outlined) {
+    background: linear-gradient(135deg, #1a2a5e, #11b685);
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(26, 42, 94, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+:host ::ng-deep .reservation-page .p-button:not(.p-button-text):not(.p-button-outlined):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+:host ::ng-deep .p-dialog { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(15, 29, 61, 0.25); }
+:host ::ng-deep .p-dialog .p-dialog-header { background: linear-gradient(135deg, #1a2a5e, #11b685); color: #ffffff; padding: 1rem 1.5rem; }
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-title { color: #ffffff; font-weight: 800; }
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-header-icon { color: #ffffff; }
+
+@media (prefers-reduced-motion: reduce) {
+    .reservation-page, .status-chip { animation: none !important; transition: none !important; }
+}

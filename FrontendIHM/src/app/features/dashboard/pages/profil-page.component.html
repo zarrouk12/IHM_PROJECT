@@ -1,0 +1,130 @@
+<div class="trajecto-page">
+    <div class="trajecto-breadcrumb">Mon espace &nbsp;/&nbsp; Profil</div>
+
+    <div class="trajecto-content">
+        <header class="trajecto-page-header">
+            <div>
+                <h1>Mon profil</h1>
+                <p>Gérez vos informations personnelles et la sécurité de votre compte.</p>
+            </div>
+        </header>
+
+        <ng-container *ngIf="!loading; else loadingTpl">
+            <p class="api-error" *ngIf="apiError">{{ apiError }}</p>
+
+            <ng-container *ngIf="user">
+                <!-- Carte identité -->
+                <section class="trajecto-card profile-identity">
+                    <div class="profile-avatar">{{ initials }}</div>
+                    <div class="profile-info">
+                        <h2>{{ fullName }}</h2>
+                        <span class="profile-role">{{ roleLabel() }}</span>
+                        <ul class="profile-meta">
+                            <li><i class="pi pi-envelope"></i> {{ user.email }}</li>
+                            <li><i class="pi pi-phone"></i> {{ user.telephone }}</li>
+                            <li *ngIf="user.statut">
+                                <i class="pi pi-shield"></i>
+                                <span class="status-pill status-{{ user.statut }}">{{ user.statut }}</span>
+                            </li>
+                            <li *ngIf="isConducteur && user.permis_conduire">
+                                <i class="pi pi-id-card"></i> Permis : {{ user.permis_conduire }}
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Formulaire infos personnelles -->
+                <section class="trajecto-card">
+                    <h2>Informations personnelles</h2>
+                    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="prenom">Prénom</label>
+                                <input id="prenom" type="text" formControlName="prenom" />
+                                <small class="field-error" *ngIf="profileForm.get('prenom')?.touched && profileForm.get('prenom')?.invalid">Prénom requis.</small>
+                            </div>
+                            <div class="form-field">
+                                <label for="nom">Nom</label>
+                                <input id="nom" type="text" formControlName="nom" />
+                                <small class="field-error" *ngIf="profileForm.get('nom')?.touched && profileForm.get('nom')?.invalid">Nom requis.</small>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" formControlName="email" />
+                                <small class="field-error" *ngIf="profileForm.get('email')?.touched && profileForm.get('email')?.invalid">Email valide requis.</small>
+                            </div>
+                            <div class="form-field">
+                                <label for="telephone">Téléphone</label>
+                                <input id="telephone" type="tel" formControlName="telephone" />
+                                <small class="field-error" *ngIf="profileForm.get('telephone')?.touched && profileForm.get('telephone')?.invalid">Téléphone requis.</small>
+                            </div>
+                        </div>
+                        <div class="form-row" *ngIf="isConducteur">
+                            <div class="form-field full">
+                                <label for="permis">Numéro de permis de conduire</label>
+                                <input id="permis" type="text" formControlName="permis_conduire" placeholder="PC-TN-..." />
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-action btn-success" [disabled]="savingProfile || profileForm.invalid">
+                                <i class="pi pi-save"></i>
+                                {{ savingProfile ? 'Enregistrement...' : 'Enregistrer' }}
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Changement mot de passe -->
+                <section class="trajecto-card">
+                    <h2>Changer mon mot de passe</h2>
+                    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-field full">
+                                <label for="ancien">Mot de passe actuel</label>
+                                <input id="ancien" type="password" formControlName="ancien_mot_de_passe" autocomplete="current-password" />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="nouveau">Nouveau mot de passe</label>
+                                <input id="nouveau" type="password" formControlName="nouveau_mot_de_passe" autocomplete="new-password" />
+                                <small class="field-error" *ngIf="passwordForm.get('nouveau_mot_de_passe')?.touched && passwordForm.get('nouveau_mot_de_passe')?.invalid">Au moins 8 caractères.</small>
+                            </div>
+                            <div class="form-field">
+                                <label for="confirm">Confirmation</label>
+                                <input id="confirm" type="password" formControlName="nouveau_mot_de_passe_confirmation" autocomplete="new-password" />
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-action btn-success" [disabled]="savingPassword || passwordForm.invalid">
+                                <i class="pi pi-lock"></i>
+                                {{ savingPassword ? 'Modification...' : 'Modifier le mot de passe' }}
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Zone danger -->
+                <section class="trajecto-card profile-danger">
+                    <h2>Zone dangereuse</h2>
+                    <p>La suppression de votre compte est définitive : toutes vos données seront effacées.</p>
+                    <button type="button" class="btn-action btn-danger" [disabled]="deleting" (click)="confirmDelete()">
+                        <i class="pi pi-trash"></i>
+                        {{ deleting ? 'Suppression...' : 'Supprimer mon compte' }}
+                    </button>
+                </section>
+            </ng-container>
+        </ng-container>
+
+        <ng-template #loadingTpl>
+            <div class="trajecto-loading">
+                <p-progressSpinner strokeWidth="4" ariaLabel="Chargement"></p-progressSpinner>
+            </div>
+        </ng-template>
+    </div>
+</div>
+
+<p-toast position="top-right"></p-toast>
+<p-confirmDialog [style]="{ width: '420px' }"></p-confirmDialog>

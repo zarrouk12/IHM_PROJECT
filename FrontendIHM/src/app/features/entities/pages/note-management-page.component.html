@@ -1,0 +1,130 @@
+<div class="note-page">
+    <p-card>
+        <ng-template pTemplate="header">
+            <div class="note-header">
+                <div>
+                    <h2>Notes</h2>
+                    <p>Évaluations des conducteurs et passagers</p>
+                </div>
+                <button pButton type="button" icon="pi pi-plus" label="Nouvelle note" (click)="openCreateDialog()"></button>
+            </div>
+        </ng-template>
+
+        <p-message *ngIf="apiMessage" severity="success" [text]="apiMessage"></p-message>
+        <p-message *ngIf="apiError" severity="error" [text]="apiError"></p-message>
+
+        <p-table [value]="notes" responsiveLayout="scroll" [paginator]="true" [rows]="10" [loading]="loading" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Évaluateur</th>
+                    <th>Évalué</th>
+                    <th>Note</th>
+                    <th>Commentaire</th>
+                    <th>Actions</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-note>
+                <tr>
+                    <td>{{ note.evaluateur ? passagerLabel(note.evaluateur) : note.evaluateur_id }}</td>
+                    <td>{{ note.evalue ? passagerLabel(note.evalue) : note.evalue_id }}</td>
+                    <td><p-rating [ngModel]="note.valeur" [readonly]="true" [cancel]="false" [ngModelOptions]="{standalone: true}"></p-rating></td>
+                    <td>{{ note.commentaire || '—' }}</td>
+                    <td class="actions-col">
+                        <button *ngIf="canManage(note)" pButton type="button" icon="pi pi-pencil" class="p-button-text" (click)="openEditDialog(note)"></button>
+                        <button *ngIf="canManage(note)" pButton type="button" icon="pi pi-trash" class="p-button-text p-button-danger" [disabled]="deleting" (click)="deleteNote(note)"></button>
+                        <span *ngIf="!canManage(note)" class="text-muted">—</span>
+                    </td>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="5">Aucune note disponible.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+
+    <p-dialog
+        [(visible)]="dialogVisible"
+        [style]="{width: 'min(680px, 96vw)'}"
+        [modal]="true"
+        [draggable]="false"
+        [resizable]="false"
+        [closable]="!saving"
+        [header]="editingNoteId ? 'Modifier note' : 'Nouvelle note'"
+        (onHide)="closeDialog()"
+    >
+        <form [formGroup]="form" class="note-form" novalidate>
+            <div class="grid">
+                <div class="col-12 field">
+                    <label for="annonce_id">Annonce / Trajet</label>
+                    <p-dropdown
+                        inputId="annonce_id"
+                        formControlName="annonce_id"
+                        [options]="filteredAnnonces"
+                        optionValue="id"
+                        placeholder="Selectionner un trajet"
+                        [showClear]="true"
+                        (onChange)="onAnnonceChange()"
+                    >
+                        <ng-template pTemplate="item" let-item>
+                            <span>{{ annonceLabel(item) }}</span>
+                        </ng-template>
+                        <ng-template pTemplate="selectedItem" let-item>
+                            <span *ngIf="item">{{ annonceLabel(item) }}</span>
+                        </ng-template>
+                    </p-dropdown>
+                    <small class="error" *ngIf="fieldError('annonce_id')">{{ fieldError('annonce_id') }}</small>
+                </div>
+
+                <!-- Cas passager : evalué = conducteur du trajet (lecture seule) -->
+                <div class="col-12 field" *ngIf="isPassagerRole">
+                    <label>Conducteur à noter</label>
+                    <input type="text" pInputText [value]="conducteurLabel(selectedAnnonce()?.conducteur)" disabled readonly />
+                    <small class="text-muted">Vous notez le conducteur du trajet sélectionné.</small>
+                </div>
+
+                <!-- Cas conducteur/admin : choisir un passager parmi les réservations -->
+                <div class="col-12 field" *ngIf="!isPassagerRole">
+                    <label for="evalue_id">Passager à noter</label>
+                    <p-dropdown
+                        inputId="evalue_id"
+                        formControlName="evalue_id"
+                        [options]="annoncePassagers(selectedAnnonce())"
+                        optionLabel="nom"
+                        optionValue="id"
+                        placeholder="Selectionner un passager du trajet"
+                        [showClear]="true"
+                    >
+                        <ng-template pTemplate="item" let-item>
+                            <span>{{ passagerLabel(item) }}</span>
+                        </ng-template>
+                        <ng-template pTemplate="selectedItem" let-item>
+                            <span *ngIf="item">{{ passagerLabel(item) }}</span>
+                        </ng-template>
+                    </p-dropdown>
+                    <small class="error" *ngIf="fieldError('evalue_id')">{{ fieldError('evalue_id') }}</small>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="valeur">Note (1 à 5 étoiles)</label>
+                    <p-rating inputId="valeur" formControlName="valeur" [cancel]="false"></p-rating>
+                    <small class="error" *ngIf="fieldError('valeur')">{{ fieldError('valeur') }}</small>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="commentaire">Commentaire (optionnel)</label>
+                    <input id="commentaire" type="text" pInputText formControlName="commentaire" />
+                    <small class="error" *ngIf="fieldError('commentaire')">{{ fieldError('commentaire') }}</small>
+                </div>
+            </div>
+        </form>
+
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
+            <button pButton type="button" label="Enregistrer" [loading]="saving" [disabled]="saving" (click)="saveNote()"></button>
+        </ng-template>
+    </p-dialog>
+</div>

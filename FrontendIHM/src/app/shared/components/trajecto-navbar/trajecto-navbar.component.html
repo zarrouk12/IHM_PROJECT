@@ -1,0 +1,50 @@
+<nav class="public-navbar">
+    <a class="navbar-brand" routerLink="/">
+        <span class="brand-icon" aria-hidden="true">T</span>
+        <span class="brand-text">
+            <span class="brand-name">Trajecto</span>
+            <span class="brand-tagline">Covoiturage</span>
+        </span>
+    </a>
+
+    <ul class="navbar-links" *ngIf="isHome">
+        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'trajets')">Trajets</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'comment-ca-marche')">Comment &ccedil;a marche</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'aide')">Aide</a></li>
+    </ul>
+    <span class="navbar-spacer" *ngIf="!isHome"></span>
+
+    <div class="navbar-actions">
+        <ng-container *ngIf="!session; else userMenuTpl">
+            <button type="button" class="navbar-btn navbar-btn-login" (click)="goToLogin()">Connexion</button>
+            <button type="button" class="navbar-btn navbar-btn-register" (click)="goToRegister()">Inscription</button>
+        </ng-container>
+
+        <ng-template #userMenuTpl>
+            <button type="button" class="navbar-btn navbar-btn-login navbar-dashboard-btn" (click)="goToDashboard()">
+                <i class="pi pi-th-large"></i>
+                <span>Tableau de bord</span>
+            </button>
+            <div class="nav-user" (click)="toggleUserMenu($event)">
+                <span class="nav-user-avatar">{{ initials }}</span>
+                <span class="nav-user-name">{{ fullName }}</span>
+                <i class="pi pi-chevron-down nav-user-caret"></i>
+                <div class="nav-user-menu" *ngIf="userMenuOpen" (click)="$event.stopPropagation()">
+                    <div class="nav-user-menu-header">
+                        <strong>{{ fullName }}</strong>
+                        <small *ngIf="role">{{ role }}</small>
+                    </div>
+                    <a class="menu-link" [routerLink]="['/dashboard/profil']" (click)="closeUserMenu()">
+                        <i class="pi pi-user"></i> Mon profil
+                    </a>
+                    <a class="menu-link" [routerLink]="['/dashboard']" (click)="closeUserMenu()">
+                        <i class="pi pi-th-large"></i> Tableau de bord
+                    </a>
+                    <button type="button" class="danger" (click)="logout()">
+                        <i class="pi pi-sign-out"></i> D&eacute;connexion
+                    </button>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</nav>

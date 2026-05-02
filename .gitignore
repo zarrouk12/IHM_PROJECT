@@ -1,0 +1,7 @@
+BackendIHM/.env
+BackendIHM/vendor/
+FrontendIHM/.angular/
+FrontendIHM/.git/
+FrontendIHM/build.log
+FrontendIHM/dist/
+FrontendIHM/node_modules/

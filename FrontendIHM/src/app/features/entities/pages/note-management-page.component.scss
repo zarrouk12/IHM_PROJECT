@@ -1,0 +1,128 @@
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem 0;
+}
+
+.note-header h2 {
+    margin: 0;
+    color: #15344f;
+}
+
+.note-header p {
+    margin: 0.3rem 0 0;
+    color: #4f6f8f;
+}
+
+.actions-col {
+    white-space: nowrap;
+}
+
+.note-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.note-form label {
+    font-weight: 600;
+    color: #15344f;
+}
+
+.note-form .error {
+    color: #b42318;
+}
+
+@media (max-width: 768px) {
+    .note-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actions-col {
+        min-width: 90px;
+    }
+}
+
+/* === POLISH UPGRADE ===================================================== */
+.note-page {
+    background:
+        radial-gradient(900px 500px at -10% -10%, rgba(26, 42, 94, 0.06), transparent 60%),
+        radial-gradient(700px 400px at 110% 110%, rgba(245, 183, 61, 0.08), transparent 60%),
+        #f0f2f7;
+    min-height: 100vh;
+    padding: 1.5rem;
+    animation: pageFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pageFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.note-header h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0f1d3d, #f5b73d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    position: relative;
+    padding-bottom: 0.4rem;
+}
+.note-header h2::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 42px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, #1a2a5e, #f5b73d);
+}
+
+/* Affichage étoiles pour les valeurs de note */
+.note-stars {
+    color: #f5b73d;
+    letter-spacing: 1px;
+    font-size: 1rem;
+    text-shadow: 0 1px 2px rgba(245, 183, 61, 0.3);
+}
+
+:host ::ng-deep .note-page .p-card {
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 29, 61, 0.08);
+    border: 1px solid #e2e6ef;
+    overflow: hidden;
+}
+:host ::ng-deep .note-page .p-datatable .p-datatable-thead > tr > th {
+    background: linear-gradient(180deg, #f8f9fc, #eef1f7);
+    color: #6a7793;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+}
+:host ::ng-deep .note-page .p-datatable .p-datatable-tbody > tr:hover {
+    background: #fffaf0 !important;
+}
+
+:host ::ng-deep .note-page .p-button:not(.p-button-text):not(.p-button-outlined) {
+    background: linear-gradient(135deg, #1a2a5e, #f5b73d);
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(26, 42, 94, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+:host ::ng-deep .note-page .p-button:not(.p-button-text):not(.p-button-outlined):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+:host ::ng-deep .note-page .p-rating .p-rating-icon.p-rating-icon-active {
+    color: #f5b73d;
+}
+
+:host ::ng-deep .p-dialog { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(15, 29, 61, 0.25); }
+:host ::ng-deep .p-dialog .p-dialog-header { background: linear-gradient(135deg, #1a2a5e, #f5b73d); color: #ffffff; padding: 1rem 1.5rem; }
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-title { color: #ffffff; font-weight: 800; }
+:host ::ng-deep .p-dialog .p-dialog-header .p-dialog-header-icon { color: #ffffff; }
+
+@media (prefers-reduced-motion: reduce) {
+    .note-page { animation: none !important; }
+}

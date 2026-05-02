@@ -1,0 +1,34 @@
+<div class="trajecto-shell-root" [class.sidebar-collapsed]="!sidebarOpen">
+    <app-trajecto-navbar></app-trajecto-navbar>
+
+    <div class="trajecto-shell-body">
+        <aside class="trajecto-sidebar">
+            <button type="button" class="sidebar-toggle" (click)="toggleSidebar()" [attr.aria-label]="sidebarOpen ? 'Réduire le menu' : 'Ouvrir le menu'">
+                <i class="pi" [class.pi-angle-left]="sidebarOpen" [class.pi-angle-right]="!sidebarOpen"></i>
+            </button>
+
+            <div class="sidebar-section-title" *ngIf="sidebarOpen">
+                <span>{{ role === 'admin' ? 'Administration' : (role === 'conducteur' ? 'Conducteur' : 'Passager') }}</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a *ngFor="let link of links"
+                   class="sidebar-link"
+                   [routerLink]="link.route"
+                   routerLinkActive="active"
+                   [routerLinkActiveOptions]="{ exact: link.route === '/' || link.route === '' }"
+                   [pTooltip]="!sidebarOpen ? link.label : ''"
+                   tooltipPosition="right">
+                    <i [ngClass]="link.icon"></i>
+                    <span class="sidebar-link-label" *ngIf="sidebarOpen">{{ link.label }}</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="trajecto-shell-main">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+
+    <app-trajecto-footer></app-trajecto-footer>
+</div>

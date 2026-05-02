@@ -1,0 +1,104 @@
+<div class="commentaire-page">
+    <p-card>
+        <ng-template pTemplate="header">
+            <div class="commentaire-header">
+                <div>
+                    <h2>Commentaires</h2>
+                    <p>Avis sur les trajets</p>
+                </div>
+                <button pButton type="button" icon="pi pi-plus" label="Nouveau commentaire" (click)="openCreateDialog()"></button>
+            </div>
+        </ng-template>
+
+        <p-message *ngIf="apiMessage" severity="success" [text]="apiMessage"></p-message>
+        <p-message *ngIf="apiError" severity="error" [text]="apiError"></p-message>
+
+        <p-table [value]="commentaires" responsiveLayout="scroll" [paginator]="true" [rows]="10" [loading]="loading" [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>ID</th>
+                    <th>Annonce</th>
+                    <th>Conducteur du trajet</th>
+                    <th>Auteur</th>
+                    <th>Contenu</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-commentaire>
+                <tr>
+                    <td>{{ commentaire.id }}</td>
+                    <td>{{ commentaire.annonce ? annonceLabel(commentaire.annonce) : commentaire.annonce_id }}</td>
+                    <td>{{ commentaire.annonce?.conducteur ? conducteurLabel(commentaire.annonce.conducteur) : '—' }}</td>
+                    <td>{{ commentaire.utilisateur ? passagerLabel(commentaire.utilisateur) : commentaire.utilisateur_id }}</td>
+                    <td class="contenu-cell">{{ commentaire.contenu }}</td>
+                    <td>{{ commentaire.date | date:'short' }}</td>
+                    <td class="actions-col">
+                        <button *ngIf="canManage(commentaire)" pButton type="button" icon="pi pi-pencil" class="p-button-text" (click)="openEditDialog(commentaire)"></button>
+                        <button *ngIf="canManage(commentaire)" pButton type="button" icon="pi pi-trash" class="p-button-text p-button-danger" [disabled]="deleting" (click)="deleteCommentaire(commentaire)"></button>
+                        <span *ngIf="!canManage(commentaire)" class="text-muted">—</span>
+                    </td>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7">Aucun commentaire disponible.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </p-card>
+
+    <p-dialog
+        [(visible)]="dialogVisible"
+        [style]="{width: 'min(720px, 96vw)'}"
+        [modal]="true"
+        [draggable]="false"
+        [resizable]="false"
+        [closable]="!saving"
+        [header]="editingCommentaireId ? 'Modifier commentaire' : 'Nouveau commentaire'"
+        (onHide)="closeDialog()"
+    >
+        <form [formGroup]="form" class="commentaire-form" novalidate>
+            <div class="grid">
+                <div class="col-12 md:col-6 field">
+                    <label for="annonce_id">Annonce</label>
+                    <p-dropdown
+                        inputId="annonce_id"
+                        formControlName="annonce_id"
+                        [options]="filteredAnnonces"
+                        optionValue="id"
+                        placeholder="Selectionner"
+                        [showClear]="true"
+                    >
+                        <ng-template pTemplate="item" let-item>
+                            <span>{{ annonceLabel(item) }}</span>
+                        </ng-template>
+                        <ng-template pTemplate="selectedItem" let-item>
+                            <span *ngIf="item">{{ annonceLabel(item) }}</span>
+                        </ng-template>
+                    </p-dropdown>
+                    <small class="error" *ngIf="fieldError('annonce_id')">{{ fieldError('annonce_id') }}</small>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label>Conducteur du trajet</label>
+                    <input type="text" pInputText [value]="conducteurLabel(selectedAnnonceConducteur())" disabled readonly />
+                    <small class="text-muted">Déduit automatiquement de l'annonce sélectionnée.</small>
+                </div>
+
+                <div class="col-12 field">
+                    <label for="contenu">Contenu</label>
+                    <textarea id="contenu" rows="4" pInputTextarea formControlName="contenu"></textarea>
+                    <small class="error" *ngIf="fieldError('contenu')">{{ fieldError('contenu') }}</small>
+                </div>
+            </div>
+        </form>
+
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
+            <button pButton type="button" label="Enregistrer" [loading]="saving" [disabled]="saving" (click)="saveCommentaire()"></button>
+        </ng-template>
+    </p-dialog>
+</div>

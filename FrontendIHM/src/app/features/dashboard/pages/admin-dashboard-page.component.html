@@ -1,0 +1,79 @@
+<div class="trajecto-page">
+    <div class="trajecto-breadcrumb">Espace administrateur &nbsp;/&nbsp; Tableau de bord</div>
+
+    <div class="trajecto-content">
+        <header class="trajecto-page-header">
+            <div>
+                <h1>Bonjour {{ welcomeName }}</h1>
+                <p>Pilotage de la plateforme de covoiturage</p>
+            </div>
+        </header>
+
+        <ng-container *ngIf="!loading; else dashLoading">
+            <div class="kpi-grid" *ngIf="stats">
+                <div class="kpi-tile kpi-pending">
+                    <h3>Utilisateurs</h3>
+                    <span class="kpi-value">{{ stats.utilisateurs.total }}</span>
+                    <small class="kpi-sub">{{ stats.utilisateurs.en_attente }} en attente, {{ stats.utilisateurs.bannis }} bannis</small>
+                </div>
+                <div class="kpi-tile kpi-accepted">
+                    <h3>Conducteurs</h3>
+                    <span class="kpi-value">{{ stats.utilisateurs.conducteurs }}</span>
+                </div>
+                <div class="kpi-tile kpi-pending">
+                    <h3>Annonces</h3>
+                    <span class="kpi-value">{{ stats.annonces.total }}</span>
+                </div>
+                <div class="kpi-tile kpi-accepted">
+                    <h3>R&eacute;servations</h3>
+                    <span class="kpi-value">{{ stats.reservations.total }}</span>
+                </div>
+            </div>
+
+            <section class="trajecto-card">
+                <h2>Mod&eacute;ration des comptes</h2>
+                <p *ngIf="apiError" class="api-error">{{ apiError }}</p>
+                <p *ngIf="!users.length && !apiError" class="empty-text">Aucun utilisateur trouv&eacute;.</p>
+                <table *ngIf="users.length" class="trajecto-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>R&ocirc;le</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let u of users">
+                            <td>{{ u.prenom }} {{ u.nom }}</td>
+                            <td>{{ u.email }}</td>
+                            <td>{{ u.role }}</td>
+                            <td><span class="status-pill status-{{ u.statut }}">{{ u.statut }}</span></td>
+                            <td class="actions-cell">
+                                <button type="button" class="btn-action btn-success"
+                                        *ngIf="u.statut !== 'actif'"
+                                        [disabled]="actionLoadingId === u.id"
+                                        (click)="activer(u)">
+                                    <i class="pi pi-check"></i> Activer
+                                </button>
+                                <button type="button" class="btn-action btn-danger"
+                                        *ngIf="u.statut !== 'banni' && u.role !== 'admin'"
+                                        [disabled]="actionLoadingId === u.id"
+                                        (click)="bannir(u)">
+                                    <i class="pi pi-ban"></i> Bannir
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </ng-container>
+
+        <ng-template #dashLoading>
+            <div class="trajecto-loading">
+                <p-progressSpinner strokeWidth="4" ariaLabel="Chargement"></p-progressSpinner>
+            </div>
+        </ng-template>
+    </div>
+</div>

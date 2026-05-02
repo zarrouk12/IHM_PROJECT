@@ -1,0 +1,81 @@
+.entity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem 0;
+}
+
+.entity-header h2 {
+    margin: 0;
+    color: #15344f;
+}
+
+.entity-header span {
+    color: #4f6f8f;
+}
+
+.entity-loading {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* === POLISH UPGRADE ===================================================== */
+:host {
+    display: block;
+    background:
+        radial-gradient(900px 500px at -10% -10%, rgba(26, 42, 94, 0.06), transparent 60%),
+        radial-gradient(700px 400px at 110% 110%, rgba(17, 182, 133, 0.06), transparent 60%),
+        #f0f2f7;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+@keyframes entityFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+:host ::ng-deep .p-card {
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 29, 61, 0.08);
+    border: 1px solid #e2e6ef;
+    overflow: hidden;
+    animation: entityFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.entity-header h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0f1d3d, #11b685);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    position: relative;
+    padding-bottom: 0.4rem;
+}
+.entity-header h2::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 42px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, #1a2a5e, #11b685);
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+    background: linear-gradient(180deg, #f8f9fc, #eef1f7);
+    color: #6a7793;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr {
+    transition: background 0.18s ease;
+}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+    background: #f3f7ff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host ::ng-deep .p-card { animation: none !important; }
+}

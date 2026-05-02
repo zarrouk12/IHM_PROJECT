@@ -1,0 +1,18 @@
+.global-api-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    background: #fde6e6;
+    border: 1px solid #f4b3b3;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    color: #8a1f1f;
+}
+
+.global-api-error__content {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}

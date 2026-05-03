@@ -8,22 +8,57 @@
     </a>
 
     <ul class="navbar-links" *ngIf="isHome">
-        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'trajets')">Trajets</a></li>
-        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'comment-ca-marche')">Comment &ccedil;a marche</a></li>
-        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'aide')">Aide</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'trajets')">{{ 'nav.trips' | tr }}</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'comment-ca-marche')">{{ 'nav.how' | tr }}</a></li>
+        <li><a href="javascript:void(0)" (click)="scrollTo($event, 'aide')">{{ 'nav.help' | tr }}</a></li>
     </ul>
     <span class="navbar-spacer" *ngIf="!isHome"></span>
 
     <div class="navbar-actions">
+
+        <!-- Bouton mode sombre -->
+        <button type="button"
+                class="navbar-icon-btn"
+                (click)="toggleTheme($event)"
+                [attr.aria-label]="(theme === 'dark' ? 'nav.theme.toggleLight' : 'nav.theme.toggleDark') | tr"
+                [pTooltip]="(theme === 'dark' ? 'nav.theme.toggleLight' : 'nav.theme.toggleDark') | tr"
+                tooltipPosition="bottom">
+            <i class="pi" [ngClass]="theme === 'dark' ? 'pi-sun' : 'pi-moon'"></i>
+        </button>
+
+        <!-- Sélecteur de langue -->
+        <div class="lang-switcher" (click)="toggleLangMenu($event)">
+            <button type="button"
+                    class="navbar-icon-btn lang-trigger"
+                    [attr.aria-label]="'nav.lang.label' | tr"
+                    [pTooltip]="'nav.lang.label' | tr"
+                    tooltipPosition="bottom">
+                <i class="pi pi-globe"></i>
+                <span class="lang-current">{{ lang | uppercase }}</span>
+                <i class="pi pi-chevron-down lang-caret"></i>
+            </button>
+            <div class="lang-menu" *ngIf="langMenuOpen" (click)="$event.stopPropagation()">
+                <button type="button"
+                        *ngFor="let l of languages"
+                        class="lang-option"
+                        [class.active]="lang === l.code"
+                        (click)="selectLang($event, l.code)">
+                    <span class="lang-flag">{{ l.flag }}</span>
+                    <span class="lang-label">{{ l.label }}</span>
+                    <i class="pi pi-check" *ngIf="lang === l.code"></i>
+                </button>
+            </div>
+        </div>
+
         <ng-container *ngIf="!session; else userMenuTpl">
-            <button type="button" class="navbar-btn navbar-btn-login" (click)="goToLogin()">Connexion</button>
-            <button type="button" class="navbar-btn navbar-btn-register" (click)="goToRegister()">Inscription</button>
+            <button type="button" class="navbar-btn navbar-btn-login" (click)="goToLogin()">{{ 'nav.login' | tr }}</button>
+            <button type="button" class="navbar-btn navbar-btn-register" (click)="goToRegister()">{{ 'nav.register' | tr }}</button>
         </ng-container>
 
         <ng-template #userMenuTpl>
             <button type="button" class="navbar-btn navbar-btn-login navbar-dashboard-btn" (click)="goToDashboard()">
                 <i class="pi pi-th-large"></i>
-                <span>Tableau de bord</span>
+                <span>{{ 'nav.dashboard' | tr }}</span>
             </button>
             <div class="nav-user" (click)="toggleUserMenu($event)">
                 <span class="nav-user-avatar">{{ initials }}</span>
@@ -35,13 +70,13 @@
                         <small *ngIf="role">{{ role }}</small>
                     </div>
                     <a class="menu-link" [routerLink]="['/dashboard/profil']" (click)="closeUserMenu()">
-                        <i class="pi pi-user"></i> Mon profil
+                        <i class="pi pi-user"></i> {{ 'nav.profile' | tr }}
                     </a>
                     <a class="menu-link" [routerLink]="['/dashboard']" (click)="closeUserMenu()">
-                        <i class="pi pi-th-large"></i> Tableau de bord
+                        <i class="pi pi-th-large"></i> {{ 'nav.dashboard' | tr }}
                     </a>
                     <button type="button" class="danger" (click)="logout()">
-                        <i class="pi pi-sign-out"></i> D&eacute;connexion
+                        <i class="pi pi-sign-out"></i> {{ 'nav.logout' | tr }}
                     </button>
                 </div>
             </div>

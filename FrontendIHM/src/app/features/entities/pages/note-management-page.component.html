@@ -3,10 +3,10 @@
         <ng-template pTemplate="header">
             <div class="note-header">
                 <div>
-                    <h2>Notes</h2>
-                    <p>Évaluations des conducteurs et passagers</p>
+                    <h2>{{ 'ent.notes.title' | tr }}</h2>
+                    <p>{{ 'ent.notes.subtitle' | tr }}</p>
                 </div>
-                <button pButton type="button" icon="pi pi-plus" label="Nouvelle note" (click)="openCreateDialog()"></button>
+                <button pButton type="button" icon="pi pi-plus" [label]="'ent.notes.new' | tr" (click)="openCreateDialog()"></button>
             </div>
         </ng-template>
 
@@ -16,11 +16,11 @@
         <p-table [value]="notes" responsiveLayout="scroll" [paginator]="true" [rows]="10" [loading]="loading" [rowHover]="true">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>Évaluateur</th>
-                    <th>Évalué</th>
-                    <th>Note</th>
-                    <th>Commentaire</th>
-                    <th>Actions</th>
+                    <th>{{ 'ent.notes.col.evaluator' | tr }}</th>
+                    <th>{{ 'ent.notes.col.evaluated' | tr }}</th>
+                    <th>{{ 'ent.notes.col.value' | tr }}</th>
+                    <th>{{ 'ent.notes.col.comment' | tr }}</th>
+                    <th>{{ 'common.actions' | tr }}</th>
                 </tr>
             </ng-template>
 
@@ -40,7 +40,7 @@
 
             <ng-template pTemplate="emptymessage">
                 <tr>
-                    <td colspan="5">Aucune note disponible.</td>
+                    <td colspan="5">{{ 'ent.notes.empty' | tr }}</td>
                 </tr>
             </ng-template>
         </p-table>
@@ -53,19 +53,19 @@
         [draggable]="false"
         [resizable]="false"
         [closable]="!saving"
-        [header]="editingNoteId ? 'Modifier note' : 'Nouvelle note'"
+        [header]="editingNoteId ? ('ent.notes.edit' | tr) : ('ent.notes.new' | tr)"
         (onHide)="closeDialog()"
     >
         <form [formGroup]="form" class="note-form" novalidate>
             <div class="grid">
                 <div class="col-12 field">
-                    <label for="annonce_id">Annonce / Trajet</label>
+                    <label for="annonce_id">{{ 'ent.notes.field.trip' | tr }}</label>
                     <p-dropdown
                         inputId="annonce_id"
                         formControlName="annonce_id"
                         [options]="filteredAnnonces"
                         optionValue="id"
-                        placeholder="Selectionner un trajet"
+                        [placeholder]="'ent.common.tripPh' | tr"
                         [showClear]="true"
                         (onChange)="onAnnonceChange()"
                     >
@@ -81,21 +81,21 @@
 
                 <!-- Cas passager : evalué = conducteur du trajet (lecture seule) -->
                 <div class="col-12 field" *ngIf="isPassagerRole">
-                    <label>Conducteur à noter</label>
+                    <label>{{ 'ent.notes.field.driverToRate' | tr }}</label>
                     <input type="text" pInputText [value]="conducteurLabel(selectedAnnonce()?.conducteur)" disabled readonly />
-                    <small class="text-muted">Vous notez le conducteur du trajet sélectionné.</small>
+                    <small class="text-muted">{{ 'ent.notes.field.driverHint' | tr }}</small>
                 </div>
 
                 <!-- Cas conducteur/admin : choisir un passager parmi les réservations -->
                 <div class="col-12 field" *ngIf="!isPassagerRole">
-                    <label for="evalue_id">Passager à noter</label>
+                    <label for="evalue_id">{{ 'ent.notes.field.passengerToRate' | tr }}</label>
                     <p-dropdown
                         inputId="evalue_id"
                         formControlName="evalue_id"
                         [options]="annoncePassagers(selectedAnnonce())"
                         optionLabel="nom"
                         optionValue="id"
-                        placeholder="Selectionner un passager du trajet"
+                        [placeholder]="'ent.common.passengerPh' | tr"
                         [showClear]="true"
                     >
                         <ng-template pTemplate="item" let-item>
@@ -109,13 +109,13 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="valeur">Note (1 à 5 étoiles)</label>
+                    <label for="valeur">{{ 'ent.notes.field.value' | tr }}</label>
                     <p-rating inputId="valeur" formControlName="valeur" [cancel]="false"></p-rating>
                     <small class="error" *ngIf="fieldError('valeur')">{{ fieldError('valeur') }}</small>
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="commentaire">Commentaire (optionnel)</label>
+                    <label for="commentaire">{{ 'ent.notes.field.comment' | tr }}</label>
                     <input id="commentaire" type="text" pInputText formControlName="commentaire" />
                     <small class="error" *ngIf="fieldError('commentaire')">{{ fieldError('commentaire') }}</small>
                 </div>
@@ -123,8 +123,8 @@
         </form>
 
         <ng-template pTemplate="footer">
-            <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
-            <button pButton type="button" label="Enregistrer" [loading]="saving" [disabled]="saving" (click)="saveNote()"></button>
+            <button pButton type="button" [label]="'common.cancel' | tr" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
+            <button pButton type="button" [label]="'common.save' | tr" [loading]="saving" [disabled]="saving" (click)="saveNote()"></button>
         </ng-template>
     </p-dialog>
 </div>

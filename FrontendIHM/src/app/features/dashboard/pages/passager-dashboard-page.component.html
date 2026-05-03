@@ -2,58 +2,58 @@
 
     <!-- ===================== BREADCRUMB ===================== -->
     <div class="passager-breadcrumb">
-        Espace passager &nbsp;/&nbsp; Tableau de bord
+        {{ 'dash.breadcrumb.passager' | tr }}
     </div>
 
     <!-- ===================== TOP ACTION ===================== -->
     <div class="top-action-row">
         <a class="btn-find-trip" routerLink="/">
-            <i class="pi pi-search"></i> Trouver un trajet
+            <i class="pi pi-search"></i> {{ 'dash.cta.findTrip' | tr }}
         </a>
     </div>
 
     <!-- ===================== CONTENT ===================== -->
     <div class="passager-content">
         <header class="passager-header">
-            <h1>Bonjour {{ welcomeName }}</h1>
-            <p>Suivi de vos r&eacute;servations de covoiturage</p>
+            <h1>{{ 'dash.greeting' | tr }} {{ welcomeName }}</h1>
+            <p>{{ 'dash.subtitle.passager' | tr }}</p>
         </header>
 
         <ng-container *ngIf="!loading; else dashLoading">
             <!-- KPI Cards -->
             <div class="kpi-grid">
                 <div class="kpi-tile kpi-pending">
-                    <h3>En attente</h3>
+                    <h3>{{ 'dash.kpi.pending' | tr }}</h3>
                     <span class="kpi-value">{{ reservationsEnAttente }}</span>
                 </div>
                 <div class="kpi-tile kpi-accepted">
-                    <h3>Accept&eacute;es</h3>
+                    <h3>{{ 'dash.kpi.accepted' | tr }}</h3>
                     <span class="kpi-value">{{ reservationsAcceptees }}</span>
                 </div>
                 <div class="kpi-tile kpi-refused">
-                    <h3>Refus&eacute;es</h3>
+                    <h3>{{ 'dash.kpi.refused' | tr }}</h3>
                     <span class="kpi-value">{{ reservationsRefusees }}</span>
                 </div>
                 <div class="kpi-tile kpi-cancelled">
-                    <h3>Annul&eacute;es</h3>
+                    <h3>{{ 'dash.kpi.cancelled' | tr }}</h3>
                     <span class="kpi-value">{{ reservationsAnnulees }}</span>
                 </div>
             </div>
 
             <!-- Reservations Table -->
             <section class="reservations-card">
-                <h2>Mes r&eacute;servations</h2>
+                <h2>{{ 'dash.section.myReservations' | tr }}</h2>
                 <p *ngIf="apiError" class="api-error">{{ apiError }}</p>
                 <p *ngIf="reservations.length === 0 && !apiError" class="empty-text">
-                    Vous n'avez aucune r&eacute;servation pour le moment.
+                    {{ 'dash.empty.reservations' | tr }}
                 </p>
                 <table *ngIf="reservations.length" class="reservations-table">
                     <thead>
                         <tr>
-                            <th>Trajet</th>
-                            <th>Date d&eacute;part</th>
-                            <th>Places</th>
-                            <th>Statut</th>
+                            <th>{{ 'dash.col.trip' | tr }}</th>
+                            <th>{{ 'dash.col.depart' | tr }}</th>
+                            <th>{{ 'dash.col.places' | tr }}</th>
+                            <th>{{ 'dash.col.status' | tr }}</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -74,7 +74,7 @@
                                         *ngIf="r.statut === 'en_attente' || r.statut === 'acceptee'"
                                         [disabled]="actionLoadingId === r.id"
                                         (click)="annuler(r)">
-                                    <i class="pi pi-times"></i> Annuler
+                                    <i class="pi pi-times"></i> {{ 'dash.action.cancel' | tr }}
                                 </button>
                             </td>
                         </tr>

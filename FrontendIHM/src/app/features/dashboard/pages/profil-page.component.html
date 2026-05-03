@@ -1,11 +1,11 @@
 <div class="trajecto-page">
-    <div class="trajecto-breadcrumb">Mon espace &nbsp;/&nbsp; Profil</div>
+    <div class="trajecto-breadcrumb">{{ 'dash.breadcrumb.profil' | tr }}</div>
 
     <div class="trajecto-content">
         <header class="trajecto-page-header">
             <div>
-                <h1>Mon profil</h1>
-                <p>Gérez vos informations personnelles et la sécurité de votre compte.</p>
+                <h1>{{ 'profil.title' | tr }}</h1>
+                <p>{{ 'profil.subtitle' | tr }}</p>
             </div>
         </header>
 
@@ -27,7 +27,7 @@
                                 <span class="status-pill status-{{ user.statut }}">{{ user.statut }}</span>
                             </li>
                             <li *ngIf="isConducteur && user.permis_conduire">
-                                <i class="pi pi-id-card"></i> Permis : {{ user.permis_conduire }}
+                                <i class="pi pi-id-card"></i> {{ 'profil.permisLabel' | tr }} {{ user.permis_conduire }}
                             </li>
                         </ul>
                     </div>
@@ -35,42 +35,42 @@
 
                 <!-- Formulaire infos personnelles -->
                 <section class="trajecto-card">
-                    <h2>Informations personnelles</h2>
+                    <h2>{{ 'profil.section.personal' | tr }}</h2>
                     <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
                         <div class="form-row">
                             <div class="form-field">
-                                <label for="prenom">Prénom</label>
+                                <label for="prenom">{{ 'profil.field.firstname' | tr }}</label>
                                 <input id="prenom" type="text" formControlName="prenom" />
-                                <small class="field-error" *ngIf="profileForm.get('prenom')?.touched && profileForm.get('prenom')?.invalid">Prénom requis.</small>
+                                <small class="field-error" *ngIf="profileForm.get('prenom')?.touched && profileForm.get('prenom')?.invalid">{{ 'profil.field.firstname' | tr }}</small>
                             </div>
                             <div class="form-field">
-                                <label for="nom">Nom</label>
+                                <label for="nom">{{ 'profil.field.lastname' | tr }}</label>
                                 <input id="nom" type="text" formControlName="nom" />
-                                <small class="field-error" *ngIf="profileForm.get('nom')?.touched && profileForm.get('nom')?.invalid">Nom requis.</small>
+                                <small class="field-error" *ngIf="profileForm.get('nom')?.touched && profileForm.get('nom')?.invalid">{{ 'profil.field.lastname' | tr }}</small>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label for="email">Email</label>
+                                <label for="email">{{ 'profil.field.email' | tr }}</label>
                                 <input id="email" type="email" formControlName="email" />
-                                <small class="field-error" *ngIf="profileForm.get('email')?.touched && profileForm.get('email')?.invalid">Email valide requis.</small>
+                                <small class="field-error" *ngIf="profileForm.get('email')?.touched && profileForm.get('email')?.invalid">{{ 'profil.field.email' | tr }}</small>
                             </div>
                             <div class="form-field">
-                                <label for="telephone">Téléphone</label>
+                                <label for="telephone">{{ 'profil.field.phone' | tr }}</label>
                                 <input id="telephone" type="tel" formControlName="telephone" />
-                                <small class="field-error" *ngIf="profileForm.get('telephone')?.touched && profileForm.get('telephone')?.invalid">Téléphone requis.</small>
+                                <small class="field-error" *ngIf="profileForm.get('telephone')?.touched && profileForm.get('telephone')?.invalid">{{ 'profil.field.phone' | tr }}</small>
                             </div>
                         </div>
                         <div class="form-row" *ngIf="isConducteur">
                             <div class="form-field full">
-                                <label for="permis">Numéro de permis de conduire</label>
+                                <label for="permis">{{ 'profil.field.permis' | tr }}</label>
                                 <input id="permis" type="text" formControlName="permis_conduire" placeholder="PC-TN-..." />
                             </div>
                         </div>
                         <div class="form-actions">
                             <button type="submit" class="btn-action btn-success" [disabled]="savingProfile || profileForm.invalid">
                                 <i class="pi pi-save"></i>
-                                {{ savingProfile ? 'Enregistrement...' : 'Enregistrer' }}
+                                {{ savingProfile ? ('profil.btn.saving' | tr) : ('profil.btn.save' | tr) }}
                             </button>
                         </div>
                     </form>
@@ -78,29 +78,29 @@
 
                 <!-- Changement mot de passe -->
                 <section class="trajecto-card">
-                    <h2>Changer mon mot de passe</h2>
+                    <h2>{{ 'profil.section.password' | tr }}</h2>
                     <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="profile-form">
                         <div class="form-row">
                             <div class="form-field full">
-                                <label for="ancien">Mot de passe actuel</label>
+                                <label for="ancien">{{ 'profil.field.passwordCurrent' | tr }}</label>
                                 <input id="ancien" type="password" formControlName="ancien_mot_de_passe" autocomplete="current-password" />
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-field">
-                                <label for="nouveau">Nouveau mot de passe</label>
+                                <label for="nouveau">{{ 'profil.field.passwordNew' | tr }}</label>
                                 <input id="nouveau" type="password" formControlName="nouveau_mot_de_passe" autocomplete="new-password" />
-                                <small class="field-error" *ngIf="passwordForm.get('nouveau_mot_de_passe')?.touched && passwordForm.get('nouveau_mot_de_passe')?.invalid">Au moins 8 caractères.</small>
+                                <small class="field-error" *ngIf="passwordForm.get('nouveau_mot_de_passe')?.touched && passwordForm.get('nouveau_mot_de_passe')?.invalid">{{ 'profil.field.passwordNew' | tr }}</small>
                             </div>
                             <div class="form-field">
-                                <label for="confirm">Confirmation</label>
+                                <label for="confirm">{{ 'profil.field.passwordConfirm' | tr }}</label>
                                 <input id="confirm" type="password" formControlName="nouveau_mot_de_passe_confirmation" autocomplete="new-password" />
                             </div>
                         </div>
                         <div class="form-actions">
                             <button type="submit" class="btn-action btn-success" [disabled]="savingPassword || passwordForm.invalid">
                                 <i class="pi pi-lock"></i>
-                                {{ savingPassword ? 'Modification...' : 'Modifier le mot de passe' }}
+                                {{ savingPassword ? ('profil.btn.changing' | tr) : ('profil.btn.changePwd' | tr) }}
                             </button>
                         </div>
                     </form>
@@ -108,11 +108,11 @@
 
                 <!-- Zone danger -->
                 <section class="trajecto-card profile-danger">
-                    <h2>Zone dangereuse</h2>
-                    <p>La suppression de votre compte est définitive : toutes vos données seront effacées.</p>
+                    <h2>{{ 'profil.section.danger' | tr }}</h2>
+                    <p>{{ 'profil.danger.text' | tr }}</p>
                     <button type="button" class="btn-action btn-danger" [disabled]="deleting" (click)="confirmDelete()">
                         <i class="pi pi-trash"></i>
-                        {{ deleting ? 'Suppression...' : 'Supprimer mon compte' }}
+                        {{ deleting ? ('profil.btn.deleting' | tr) : ('profil.btn.delete' | tr) }}
                     </button>
                 </section>
             </ng-container>

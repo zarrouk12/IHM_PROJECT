@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 
 interface SideLink {
-    label: string;
+    labelKey: string;
     icon: string;
     route: string;
 }
@@ -43,38 +43,38 @@ export class TrajectoShellComponent implements OnInit, OnDestroy {
 
     private buildLinks(role: string): SideLink[] {
         const common: SideLink[] = [
-            { label: 'Mon profil', icon: 'pi pi-user', route: '/dashboard/profil' }
+            { labelKey: 'side.profile', icon: 'pi pi-user', route: '/dashboard/profil' }
         ];
 
         if (role === 'admin') {
             return [
-                { label: 'Tableau de bord', icon: 'pi pi-th-large', route: '/dashboard/admin' },
-                { label: 'Annonces', icon: 'pi pi-megaphone', route: '/entities/annonces' },
-                { label: 'Réservations', icon: 'pi pi-ticket', route: '/entities/reservations' },
-                { label: 'Commentaires', icon: 'pi pi-comments', route: '/entities/commentaires' },
-                { label: 'Notes', icon: 'pi pi-star', route: '/entities/notes' },
-                { label: 'Passagers', icon: 'pi pi-users', route: '/entities/passagers' },
+                { labelKey: 'side.dashboard', icon: 'pi pi-th-large', route: '/dashboard/admin' },
+                { labelKey: 'side.annonces', icon: 'pi pi-megaphone', route: '/entities/annonces' },
+                { labelKey: 'side.reservations', icon: 'pi pi-ticket', route: '/entities/reservations' },
+                { labelKey: 'side.commentaires', icon: 'pi pi-comments', route: '/entities/commentaires' },
+                { labelKey: 'side.notes', icon: 'pi pi-star', route: '/entities/notes' },
+                { labelKey: 'side.passagers', icon: 'pi pi-users', route: '/entities/passagers' },
                 ...common
             ];
         }
 
         if (role === 'conducteur') {
             return [
-                { label: 'Tableau de bord', icon: 'pi pi-th-large', route: '/dashboard/conducteur' },
-                { label: 'Mes annonces', icon: 'pi pi-megaphone', route: '/entities/annonces' },
-                { label: 'Réservations reçues', icon: 'pi pi-ticket', route: '/entities/reservations' },
-                { label: 'Notes reçues', icon: 'pi pi-star', route: '/entities/notes' },
+                { labelKey: 'side.dashboard', icon: 'pi pi-th-large', route: '/dashboard/conducteur' },
+                { labelKey: 'side.annonces.mine', icon: 'pi pi-megaphone', route: '/entities/annonces' },
+                { labelKey: 'side.reservations.received', icon: 'pi pi-ticket', route: '/entities/reservations' },
+                { labelKey: 'side.notes.received', icon: 'pi pi-star', route: '/entities/notes' },
                 ...common
             ];
         }
 
         // passager
         return [
-            { label: 'Tableau de bord', icon: 'pi pi-th-large', route: '/dashboard/passager' },
-            { label: 'Trouver un trajet', icon: 'pi pi-search', route: '/' },
-            { label: 'Mes réservations', icon: 'pi pi-ticket', route: '/entities/reservations' },
-            { label: 'Mes commentaires', icon: 'pi pi-comments', route: '/entities/commentaires' },
-            { label: 'Mes notes', icon: 'pi pi-star', route: '/entities/notes' },
+            { labelKey: 'side.dashboard', icon: 'pi pi-th-large', route: '/dashboard/passager' },
+            { labelKey: 'side.findTrip', icon: 'pi pi-search', route: '/' },
+            { labelKey: 'side.reservations.mine', icon: 'pi pi-ticket', route: '/entities/reservations' },
+            { labelKey: 'side.commentaires.mine', icon: 'pi pi-comments', route: '/entities/commentaires' },
+            { labelKey: 'side.notes.mine', icon: 'pi pi-star', route: '/entities/notes' },
             ...common
         ];
     }

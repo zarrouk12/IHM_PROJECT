@@ -3,12 +3,12 @@
 
     <div class="trajecto-shell-body">
         <aside class="trajecto-sidebar">
-            <button type="button" class="sidebar-toggle" (click)="toggleSidebar()" [attr.aria-label]="sidebarOpen ? 'Réduire le menu' : 'Ouvrir le menu'">
+            <button type="button" class="sidebar-toggle" (click)="toggleSidebar()" [attr.aria-label]="(sidebarOpen ? 'side.toggle.collapse' : 'side.toggle.expand') | tr">
                 <i class="pi" [class.pi-angle-left]="sidebarOpen" [class.pi-angle-right]="!sidebarOpen"></i>
             </button>
 
             <div class="sidebar-section-title" *ngIf="sidebarOpen">
-                <span>{{ role === 'admin' ? 'Administration' : (role === 'conducteur' ? 'Conducteur' : 'Passager') }}</span>
+                <span>{{ ('side.section.' + role) | tr }}</span>
             </div>
 
             <nav class="sidebar-nav">
@@ -17,10 +17,10 @@
                    [routerLink]="link.route"
                    routerLinkActive="active"
                    [routerLinkActiveOptions]="{ exact: link.route === '/' || link.route === '' }"
-                   [pTooltip]="!sidebarOpen ? link.label : ''"
+                   [pTooltip]="!sidebarOpen ? (link.labelKey | tr) : ''"
                    tooltipPosition="right">
                     <i [ngClass]="link.icon"></i>
-                    <span class="sidebar-link-label" *ngIf="sidebarOpen">{{ link.label }}</span>
+                    <span class="sidebar-link-label" *ngIf="sidebarOpen">{{ link.labelKey | tr }}</span>
                 </a>
             </nav>
         </aside>

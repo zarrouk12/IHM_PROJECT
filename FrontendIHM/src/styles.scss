@@ -318,3 +318,463 @@ select:focus-visible,
 	background: #E24B4A !important;
 	border-color: #E24B4A !important;
 }
+
+/* ==========================================================================
+   Trajecto · Mode sombre global (active via body.dark-mode)
+   ========================================================================== */
+body.dark-mode {
+    background: #0a1226 !important;
+    color: #e6ecf8;
+}
+
+body.dark-mode .layout-wrapper,
+body.dark-mode.trajecto-fullpage .layout-wrapper {
+    background: #0a1226 !important;
+}
+
+body.dark-mode .p-card,
+body.dark-mode .p-panel,
+body.dark-mode .p-dialog .p-dialog-content,
+body.dark-mode .p-dialog .p-dialog-header,
+body.dark-mode .p-dialog .p-dialog-footer {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+
+body.dark-mode .p-card .p-card-title,
+body.dark-mode .p-card .p-card-subtitle,
+body.dark-mode .p-dialog .p-dialog-title { color: #f1f4fb !important; }
+
+body.dark-mode .p-datatable .p-datatable-thead > tr > th {
+    background: #0f1729 !important;
+    color: #f1f4fb !important;
+    border-color: #1c2740 !important;
+}
+
+body.dark-mode .p-datatable .p-datatable-tbody > tr {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .p-datatable .p-datatable-tbody > tr:hover { background: #1c2740 !important; }
+body.dark-mode .p-datatable .p-datatable-tbody > tr > td { border-color: #1c2740 !important; }
+
+body.dark-mode .p-inputtext,
+body.dark-mode .p-dropdown,
+body.dark-mode .p-multiselect,
+body.dark-mode .p-calendar input,
+body.dark-mode .p-inputnumber input,
+body.dark-mode .p-password input {
+    background: #0f1729 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+
+body.dark-mode .p-inputtext::placeholder { color: #6a7793; }
+
+body.dark-mode .p-dropdown-panel,
+body.dark-mode .p-multiselect-panel,
+body.dark-mode .p-calendar .p-datepicker {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+
+body.dark-mode .p-dropdown-item,
+body.dark-mode .p-multiselect-item { color: #e6ecf8 !important; }
+body.dark-mode .p-dropdown-item:hover,
+body.dark-mode .p-multiselect-item:hover { background: #1c2740 !important; }
+
+body.dark-mode .p-button.p-button-text,
+body.dark-mode .p-button.p-button-outlined { color: #c8d2e8 !important; }
+
+body.dark-mode .p-message { background: #142037 !important; color: #e6ecf8 !important; border-color: #1c2740 !important; }
+
+body.dark-mode .layout-content .kpi-card {
+    background: #142037 !important;
+    border-color: #1c2740 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .layout-content .kpi-value { color: #34d399 !important; }
+body.dark-mode .layout-content .dashboard-header h1 { color: #f1f4fb !important; }
+
+/* ==========================================================================
+   Trajecto · Support RTL (arabe)
+   ========================================================================== */
+html[dir="rtl"] body { text-align: right; }
+html[dir="rtl"] .navbar-actions { flex-direction: row-reverse; }
+html[dir="rtl"] .p-datatable .p-datatable-thead > tr > th,
+html[dir="rtl"] .p-datatable .p-datatable-tbody > tr > td { text-align: right; }
+
+
+/* ==========================================================================
+   Trajecto - Mode sombre : pages publiques & auth (overrides agressifs)
+   ========================================================================== */
+
+/* --- Public Home Page (hero, search, sections, dialogs) --- */
+body.dark-mode .public-home-page,
+body.dark-mode .public-home-page .hero-section,
+body.dark-mode .public-home-page .search-section,
+body.dark-mode .public-home-page .trajets-section,
+body.dark-mode .public-home-page .how-section,
+body.dark-mode .public-home-page .aide-section {
+    background: #0a1226 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .public-home-page h1,
+body.dark-mode .public-home-page h2,
+body.dark-mode .public-home-page h3,
+body.dark-mode .public-home-page h4,
+body.dark-mode .public-home-page strong { color: #f1f4fb !important; }
+body.dark-mode .public-home-page p,
+body.dark-mode .public-home-page small,
+body.dark-mode .public-home-page label { color: #c8d2e8 !important; }
+body.dark-mode .public-home-page .hero-eyebrow {
+    background: rgba(52, 211, 153, 0.18) !important;
+    color: #6ee7b7 !important;
+}
+body.dark-mode .public-home-page .highlight { color: #6ee7b7 !important; }
+body.dark-mode .public-home-page .search-bar,
+body.dark-mode .public-home-page .annonce-card,
+body.dark-mode .public-home-page .how-card,
+body.dark-mode .public-home-page .aide-card {
+    background: #142037 !important;
+    border: 1px solid #1c2740 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .public-home-page .search-divider { background: #1c2740 !important; }
+body.dark-mode .public-home-page .field-icon,
+body.dark-mode .public-home-page .annonce-card .pi,
+body.dark-mode .public-home-page .how-card .pi,
+body.dark-mode .public-home-page .aide-card .pi { color: #6ee7b7 !important; }
+body.dark-mode .public-home-page .empty-state {
+    background: #142037 !important;
+    color: #c8d2e8 !important;
+    border: 1px dashed #1c2740 !important;
+}
+body.dark-mode .public-home-page .loading-state { color: #c8d2e8 !important; }
+body.dark-mode .public-home-page .annonce-top .route { color: #f1f4fb !important; }
+
+/* Trip details dialog */
+body.dark-mode .trip-details-dialog .p-dialog-content,
+body.dark-mode .trip-details-dialog .p-dialog-header,
+body.dark-mode .trip-details-dialog .p-dialog-footer {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .trip-details-dialog .trip-route-banner,
+body.dark-mode .trip-details-dialog .trip-info-card,
+body.dark-mode .trip-details-dialog .trip-driver-card,
+body.dark-mode .trip-details-dialog .trip-conditions {
+    background: #0f1729 !important;
+    border-color: #1c2740 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .trip-details-dialog small { color: #94a3c4 !important; }
+body.dark-mode .trip-details-dialog strong { color: #f1f4fb !important; }
+
+/* --- Auth pages (login + register) --- */
+body.dark-mode .auth-page {
+    background: linear-gradient(135deg, #0a1226 0%, #142037 100%) !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .auth-page .auth-hero,
+body.dark-mode .auth-page .auth-hero-content,
+body.dark-mode .auth-page .auth-trust { color: #e6ecf8 !important; }
+body.dark-mode .auth-page .auth-hero-title,
+body.dark-mode .auth-page .auth-hero-subtitle,
+body.dark-mode .auth-page h1,
+body.dark-mode .auth-page h2 { color: #f1f4fb !important; }
+body.dark-mode .auth-page .auth-hero-text,
+body.dark-mode .auth-page .auth-feature small,
+body.dark-mode .auth-page .auth-trust-text small { color: #c8d2e8 !important; }
+body.dark-mode .auth-page .auth-feature {
+    background: rgba(20, 32, 55, 0.6) !important;
+    border: 1px solid #1c2740 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .auth-page .auth-card,
+body.dark-mode .auth-page .auth-card .p-card-body,
+body.dark-mode .auth-page .auth-card .p-card-content,
+body.dark-mode .auth-page .auth-card-header {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+body.dark-mode .auth-page .auth-card-header h2,
+body.dark-mode .auth-page .auth-card-brand-name { color: #f1f4fb !important; }
+body.dark-mode .auth-page .auth-card-header span,
+body.dark-mode .auth-page .auth-card-brand-tagline,
+body.dark-mode .auth-page .auth-form label { color: #c8d2e8 !important; }
+body.dark-mode .auth-page .auth-link-muted,
+body.dark-mode .auth-page .auth-footer-link { color: #c8d2e8 !important; }
+body.dark-mode .auth-page .auth-link { color: #6ee7b7 !important; }
+
+/* --- Footer (Trajecto) --- */
+body.dark-mode .trajecto-footer-bar {
+    background: #060a18 !important;
+    color: #e6ecf8 !important;
+}
+
+/* --- Generic fallback : forcer fond sombre sur tous wrappers de page --- */
+body.dark-mode .management-page,
+body.dark-mode .annonce-management-page,
+body.dark-mode .reservation-management-page,
+body.dark-mode .commentaire-management-page,
+body.dark-mode .note-management-page,
+body.dark-mode .dashboard-page,
+body.dark-mode .profil-page,
+body.dark-mode .conducteur-dashboard,
+body.dark-mode .passager-dashboard,
+body.dark-mode .admin-dashboard {
+    background: #0a1226 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .management-page h1,
+body.dark-mode .management-page h2,
+body.dark-mode .management-page h3,
+body.dark-mode .dashboard-page h1,
+body.dark-mode .dashboard-page h2,
+body.dark-mode .profil-page h1,
+body.dark-mode .profil-page h2 { color: #f1f4fb !important; }
+body.dark-mode .management-header,
+body.dark-mode .management-toolbar,
+body.dark-mode .entity-card,
+body.dark-mode .section-card,
+body.dark-mode .kpi-tile {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+
+/* ============== DARK MODE: dashboards, profile, entities ============== */
+body.dark-mode .trajecto-page,
+body.dark-mode .passager-page,
+body.dark-mode .dashboard-page,
+body.dark-mode .note-page,
+body.dark-mode .commentaire-page,
+body.dark-mode .reservation-page,
+body.dark-mode .annonce-page {
+    background: #0a1226 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .trajecto-breadcrumb,
+body.dark-mode .passager-breadcrumb {
+    color: #c8d2e8 !important;
+    border-color: #1c2740 !important;
+}
+body.dark-mode .trajecto-content,
+body.dark-mode .passager-content {
+    background: transparent !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .trajecto-card,
+body.dark-mode .reservations-card {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45) !important;
+}
+body.dark-mode .trajecto-card h1,
+body.dark-mode .trajecto-card h2,
+body.dark-mode .trajecto-card h3,
+body.dark-mode .reservations-card h2,
+body.dark-mode .trajecto-page-header h1,
+body.dark-mode .passager-header h1 {
+    color: #f1f4fb !important;
+}
+body.dark-mode .trajecto-page-header p,
+body.dark-mode .passager-header p,
+body.dark-mode .empty-text,
+body.dark-mode .text-muted,
+body.dark-mode .field-error {
+    color: #c8d2e8 !important;
+}
+body.dark-mode .api-error { color: #fca5a5 !important; }
+
+/* KPI tiles */
+body.dark-mode .kpi-tile {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+body.dark-mode .kpi-tile h3 { color: #c8d2e8 !important; }
+body.dark-mode .kpi-tile .kpi-value { color: #6ee7b7 !important; }
+body.dark-mode .kpi-tile .kpi-sub { color: #c8d2e8 !important; }
+
+/* Tables (admin/conducteur/passager dashboards) */
+body.dark-mode .trajecto-table,
+body.dark-mode .reservations-table {
+    background: #0f1729 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .trajecto-table th,
+body.dark-mode .reservations-table th {
+    background: #142037 !important;
+    color: #f1f4fb !important;
+    border-color: #1c2740 !important;
+}
+body.dark-mode .trajecto-table td,
+body.dark-mode .reservations-table td {
+    border-color: #1c2740 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .trajecto-table tr:hover,
+body.dark-mode .reservations-table tr:hover { background: #182742 !important; }
+
+/* Profile identity */
+body.dark-mode .profile-identity { background: #142037 !important; }
+body.dark-mode .profile-avatar {
+    background: linear-gradient(135deg, #34d399, #6ee7b7) !important;
+    color: #0a1226 !important;
+}
+body.dark-mode .profile-info h2 { color: #f1f4fb !important; }
+body.dark-mode .profile-role,
+body.dark-mode .profile-meta li { color: #c8d2e8 !important; }
+
+/* Forms in profile / dialogs */
+body.dark-mode .profile-form label,
+body.dark-mode .form-field label,
+body.dark-mode .form-field > label {
+    color: #c8d2e8 !important;
+}
+body.dark-mode .profile-form input,
+body.dark-mode .form-field input,
+body.dark-mode .form-field textarea {
+    background: #0f1729 !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+body.dark-mode .profile-form input::placeholder,
+body.dark-mode .form-field input::placeholder { color: #7b8aa8 !important; }
+
+/* Entity headers / forms inside p-card */
+body.dark-mode .note-header,
+body.dark-mode .commentaire-header,
+body.dark-mode .reservation-header,
+body.dark-mode .annonce-header {
+    background: transparent !important;
+    color: #e6ecf8 !important;
+    border-color: #1c2740 !important;
+}
+body.dark-mode .note-header h2,
+body.dark-mode .commentaire-header h2,
+body.dark-mode .reservation-header h2,
+body.dark-mode .annonce-header h2 { color: #f1f4fb !important; }
+body.dark-mode .note-header p,
+body.dark-mode .commentaire-header p,
+body.dark-mode .reservation-header p { color: #c8d2e8 !important; }
+
+body.dark-mode .note-form label,
+body.dark-mode .commentaire-form label,
+body.dark-mode .reservation-form label,
+body.dark-mode .annonce-form label { color: #c8d2e8 !important; }
+
+body.dark-mode .contenu-cell,
+body.dark-mode .actions-col { color: #e6ecf8 !important; }
+
+/* p-card surfaces inside entity wrappers */
+body.dark-mode .note-page .p-card,
+body.dark-mode .commentaire-page .p-card,
+body.dark-mode .reservation-page .p-card,
+body.dark-mode .annonce-page .p-card {
+    background: #142037 !important;
+    color: #e6ecf8 !important;
+    border: 1px solid #1c2740 !important;
+}
+body.dark-mode .note-page .p-card .p-card-body,
+body.dark-mode .commentaire-page .p-card .p-card-body,
+body.dark-mode .reservation-page .p-card .p-card-body,
+body.dark-mode .annonce-page .p-card .p-card-body { background: transparent !important; color: #e6ecf8 !important; }
+
+/* PrimeNG table inside entity pages */
+body.dark-mode .note-page .p-datatable,
+body.dark-mode .commentaire-page .p-datatable,
+body.dark-mode .reservation-page .p-datatable,
+body.dark-mode .annonce-page .p-datatable { background: transparent !important; color: #e6ecf8 !important; }
+body.dark-mode .note-page .p-datatable .p-datatable-thead > tr > th,
+body.dark-mode .commentaire-page .p-datatable .p-datatable-thead > tr > th,
+body.dark-mode .reservation-page .p-datatable .p-datatable-thead > tr > th,
+body.dark-mode .annonce-page .p-datatable .p-datatable-thead > tr > th {
+    background: #0f1729 !important; color: #f1f4fb !important; border-color: #1c2740 !important;
+}
+body.dark-mode .note-page .p-datatable .p-datatable-tbody > tr,
+body.dark-mode .commentaire-page .p-datatable .p-datatable-tbody > tr,
+body.dark-mode .reservation-page .p-datatable .p-datatable-tbody > tr,
+body.dark-mode .annonce-page .p-datatable .p-datatable-tbody > tr {
+    background: transparent !important; color: #e6ecf8 !important;
+}
+body.dark-mode .note-page .p-datatable .p-datatable-tbody > tr > td,
+body.dark-mode .commentaire-page .p-datatable .p-datatable-tbody > tr > td,
+body.dark-mode .reservation-page .p-datatable .p-datatable-tbody > tr > td,
+body.dark-mode .annonce-page .p-datatable .p-datatable-tbody > tr > td {
+    border-color: #1c2740 !important; color: #e6ecf8 !important;
+}
+body.dark-mode .note-page .p-datatable .p-datatable-tbody > tr:hover,
+body.dark-mode .commentaire-page .p-datatable .p-datatable-tbody > tr:hover,
+body.dark-mode .reservation-page .p-datatable .p-datatable-tbody > tr:hover,
+body.dark-mode .annonce-page .p-datatable .p-datatable-tbody > tr:hover { background: #182742 !important; }
+
+/* PrimeNG paginator in dark */
+body.dark-mode .p-paginator { background: transparent !important; color: #e6ecf8 !important; }
+body.dark-mode .p-paginator .p-paginator-pages .p-paginator-page { color: #e6ecf8 !important; }
+body.dark-mode .p-paginator .p-paginator-pages .p-paginator-page.p-highlight { background: #34d399 !important; color: #0a1226 !important; }
+
+/* PrimeNG dialog in dark */
+body.dark-mode .p-dialog .p-dialog-header,
+body.dark-mode .p-dialog .p-dialog-content,
+body.dark-mode .p-dialog .p-dialog-footer {
+    background: #142037 !important; color: #e6ecf8 !important; border-color: #1c2740 !important;
+}
+body.dark-mode .p-dialog .p-dialog-title { color: #f1f4fb !important; }
+body.dark-mode .p-inputtext,
+body.dark-mode .p-dropdown,
+body.dark-mode .p-inputnumber-input,
+body.dark-mode .p-dropdown .p-dropdown-label {
+    background: #0f1729 !important; color: #e6ecf8 !important; border-color: #1c2740 !important;
+}
+body.dark-mode .p-dropdown-panel,
+body.dark-mode .p-dropdown-items-wrapper { background: #0f1729 !important; color: #e6ecf8 !important; }
+body.dark-mode .p-dropdown-item { color: #e6ecf8 !important; }
+body.dark-mode .p-dropdown-item:hover { background: #182742 !important; }
+
+/* Loading text */
+body.dark-mode .trajecto-loading,
+body.dark-mode .passager-loading,
+body.dark-mode .dashboard-loading { color: #c8d2e8 !important; }
+
+/* Top action / find trip button */
+body.dark-mode .btn-find-trip {
+    background: linear-gradient(135deg, #34d399, #6ee7b7) !important;
+    color: #0a1226 !important;
+}
+
+/* Status pills keep semantics but ensure contrast */
+body.dark-mode .status-pill,
+body.dark-mode .status-chip { border: 1px solid #1c2740 !important; }
+
+/* === Sidebar dark mode === */
+body.dark-mode .trajecto-shell-root { background: #0a1226 !important; }
+body.dark-mode .trajecto-sidebar {
+    background: #142037 !important;
+    border-right: 1px solid #1c2740 !important;
+    box-shadow: 1px 0 0 rgba(0,0,0,.25) !important;
+}
+body.dark-mode .sidebar-toggle {
+    background: #0f1729 !important;
+    border-color: #1c2740 !important;
+    color: #e6ecf8 !important;
+}
+body.dark-mode .sidebar-toggle:hover { background: #1c2740 !important; }
+body.dark-mode .sidebar-section-title { color: #c8d2e8 !important; }
+body.dark-mode .sidebar-link {
+    color: #e6ecf8 !important;
+}
+body.dark-mode .sidebar-link i { color: #6ee7b7 !important; }
+body.dark-mode .sidebar-link:hover { background: #0f1729 !important; }
+body.dark-mode .sidebar-link.active {
+    background: linear-gradient(135deg, #34d399 0%, #6ee7b7 100%) !important;
+    color: #0a1226 !important;
+}
+body.dark-mode .sidebar-link.active i { color: #0a1226 !important; }

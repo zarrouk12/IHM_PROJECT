@@ -1,47 +1,47 @@
 <div class="trajecto-page">
-    <div class="trajecto-breadcrumb">Espace administrateur &nbsp;/&nbsp; Tableau de bord</div>
+    <div class="trajecto-breadcrumb">{{ 'dash.breadcrumb.admin' | tr }}</div>
 
     <div class="trajecto-content">
         <header class="trajecto-page-header">
             <div>
-                <h1>Bonjour {{ welcomeName }}</h1>
-                <p>Pilotage de la plateforme de covoiturage</p>
+                <h1>{{ 'dash.greeting' | tr }} {{ welcomeName }}</h1>
+                <p>{{ 'dash.subtitle.admin' | tr }}</p>
             </div>
         </header>
 
         <ng-container *ngIf="!loading; else dashLoading">
             <div class="kpi-grid" *ngIf="stats">
                 <div class="kpi-tile kpi-pending">
-                    <h3>Utilisateurs</h3>
+                    <h3>{{ 'dash.kpi.users' | tr }}</h3>
                     <span class="kpi-value">{{ stats.utilisateurs.total }}</span>
-                    <small class="kpi-sub">{{ stats.utilisateurs.en_attente }} en attente, {{ stats.utilisateurs.bannis }} bannis</small>
+                    <small class="kpi-sub">{{ stats.utilisateurs.en_attente }} {{ 'dash.users.pending' | tr }}, {{ stats.utilisateurs.bannis }} {{ 'dash.users.banned' | tr }}</small>
                 </div>
                 <div class="kpi-tile kpi-accepted">
-                    <h3>Conducteurs</h3>
+                    <h3>{{ 'dash.kpi.drivers' | tr }}</h3>
                     <span class="kpi-value">{{ stats.utilisateurs.conducteurs }}</span>
                 </div>
                 <div class="kpi-tile kpi-pending">
-                    <h3>Annonces</h3>
+                    <h3>{{ 'dash.kpi.ads' | tr }}</h3>
                     <span class="kpi-value">{{ stats.annonces.total }}</span>
                 </div>
                 <div class="kpi-tile kpi-accepted">
-                    <h3>R&eacute;servations</h3>
+                    <h3>{{ 'dash.kpi.reservations' | tr }}</h3>
                     <span class="kpi-value">{{ stats.reservations.total }}</span>
                 </div>
             </div>
 
             <section class="trajecto-card">
-                <h2>Mod&eacute;ration des comptes</h2>
+                <h2>{{ 'dash.section.moderation' | tr }}</h2>
                 <p *ngIf="apiError" class="api-error">{{ apiError }}</p>
-                <p *ngIf="!users.length && !apiError" class="empty-text">Aucun utilisateur trouv&eacute;.</p>
+                <p *ngIf="!users.length && !apiError" class="empty-text">{{ 'dash.empty.users' | tr }}</p>
                 <table *ngIf="users.length" class="trajecto-table">
                     <thead>
                         <tr>
-                            <th>Nom</th>
-                            <th>Email</th>
-                            <th>R&ocirc;le</th>
-                            <th>Statut</th>
-                            <th>Actions</th>
+                            <th>{{ 'dash.col.name' | tr }}</th>
+                            <th>{{ 'dash.col.email' | tr }}</th>
+                            <th>{{ 'dash.col.role' | tr }}</th>
+                            <th>{{ 'dash.col.status' | tr }}</th>
+                            <th>{{ 'dash.col.actions' | tr }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -55,13 +55,13 @@
                                         *ngIf="u.statut !== 'actif'"
                                         [disabled]="actionLoadingId === u.id"
                                         (click)="activer(u)">
-                                    <i class="pi pi-check"></i> Activer
+                                    <i class="pi pi-check"></i> {{ 'dash.action.activate' | tr }}
                                 </button>
                                 <button type="button" class="btn-action btn-danger"
                                         *ngIf="u.statut !== 'banni' && u.role !== 'admin'"
                                         [disabled]="actionLoadingId === u.id"
                                         (click)="bannir(u)">
-                                    <i class="pi pi-ban"></i> Bannir
+                                    <i class="pi pi-ban"></i> {{ 'dash.action.ban' | tr }}
                                 </button>
                             </td>
                         </tr>

@@ -9,6 +9,7 @@ import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { TooltipModule } from 'primeng/tooltip';
 import { TrajectoNavbarModule } from '../../shared/components/trajecto-navbar/trajecto-navbar.module';
+import { SharedPipesModule } from '../../shared/pipes/shared-pipes.module';
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardPageComponent } from './pages/dashboard-page.component';
 import { PassagerDashboardPageComponent } from './pages/passager-dashboard-page.component';
@@ -35,7 +36,8 @@ import { ProfilPageComponent } from './pages/profil-page.component';
         ToastModule,
         ConfirmDialogModule,
         TooltipModule,
-        TrajectoNavbarModule
+        TrajectoNavbarModule,
+        SharedPipesModule
     ]
 })
 export class DashboardModule {

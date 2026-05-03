@@ -3,10 +3,10 @@
         <ng-template pTemplate="header">
             <div class="commentaire-header">
                 <div>
-                    <h2>Commentaires</h2>
-                    <p>Avis sur les trajets</p>
+                    <h2>{{ 'ent.com.title' | tr }}</h2>
+                    <p>{{ 'ent.com.subtitle' | tr }}</p>
                 </div>
-                <button pButton type="button" icon="pi pi-plus" label="Nouveau commentaire" (click)="openCreateDialog()"></button>
+                <button pButton type="button" icon="pi pi-plus" [label]="'ent.com.new' | tr" (click)="openCreateDialog()"></button>
             </div>
         </ng-template>
 
@@ -16,13 +16,13 @@
         <p-table [value]="commentaires" responsiveLayout="scroll" [paginator]="true" [rows]="10" [loading]="loading" [rowHover]="true">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>ID</th>
-                    <th>Annonce</th>
-                    <th>Conducteur du trajet</th>
-                    <th>Auteur</th>
-                    <th>Contenu</th>
-                    <th>Date</th>
-                    <th>Actions</th>
+                    <th>{{ 'ent.com.col.id' | tr }}</th>
+                    <th>{{ 'ent.com.col.annonce' | tr }}</th>
+                    <th>{{ 'ent.com.col.driver' | tr }}</th>
+                    <th>{{ 'ent.com.col.author' | tr }}</th>
+                    <th>{{ 'ent.com.col.content' | tr }}</th>
+                    <th>{{ 'ent.com.col.date' | tr }}</th>
+                    <th>{{ 'common.actions' | tr }}</th>
                 </tr>
             </ng-template>
 
@@ -44,7 +44,7 @@
 
             <ng-template pTemplate="emptymessage">
                 <tr>
-                    <td colspan="7">Aucun commentaire disponible.</td>
+                    <td colspan="7">{{ 'ent.com.empty' | tr }}</td>
                 </tr>
             </ng-template>
         </p-table>
@@ -57,19 +57,19 @@
         [draggable]="false"
         [resizable]="false"
         [closable]="!saving"
-        [header]="editingCommentaireId ? 'Modifier commentaire' : 'Nouveau commentaire'"
+        [header]="editingCommentaireId ? ('ent.com.edit' | tr) : ('ent.com.new' | tr)"
         (onHide)="closeDialog()"
     >
         <form [formGroup]="form" class="commentaire-form" novalidate>
             <div class="grid">
                 <div class="col-12 md:col-6 field">
-                    <label for="annonce_id">Annonce</label>
+                    <label for="annonce_id">{{ 'ent.com.col.annonce' | tr }}</label>
                     <p-dropdown
                         inputId="annonce_id"
                         formControlName="annonce_id"
                         [options]="filteredAnnonces"
                         optionValue="id"
-                        placeholder="Selectionner"
+                        [placeholder]="'ent.ann.ph.select' | tr"
                         [showClear]="true"
                     >
                         <ng-template pTemplate="item" let-item>
@@ -83,13 +83,13 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label>Conducteur du trajet</label>
+                    <label>{{ 'ent.com.col.driver' | tr }}</label>
                     <input type="text" pInputText [value]="conducteurLabel(selectedAnnonceConducteur())" disabled readonly />
-                    <small class="text-muted">Déduit automatiquement de l'annonce sélectionnée.</small>
+                    <small class="text-muted">{{ 'ent.com.field.driverHint' | tr }}</small>
                 </div>
 
                 <div class="col-12 field">
-                    <label for="contenu">Contenu</label>
+                    <label for="contenu">{{ 'ent.com.field.content' | tr }}</label>
                     <textarea id="contenu" rows="4" pInputTextarea formControlName="contenu"></textarea>
                     <small class="error" *ngIf="fieldError('contenu')">{{ fieldError('contenu') }}</small>
                 </div>
@@ -97,8 +97,8 @@
         </form>
 
         <ng-template pTemplate="footer">
-            <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
-            <button pButton type="button" label="Enregistrer" [loading]="saving" [disabled]="saving" (click)="saveCommentaire()"></button>
+            <button pButton type="button" [label]="'common.cancel' | tr" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
+            <button pButton type="button" [label]="'common.save' | tr" [loading]="saving" [disabled]="saving" (click)="saveCommentaire()"></button>
         </ng-template>
     </p-dialog>
 </div>

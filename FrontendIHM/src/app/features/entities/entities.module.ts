@@ -20,6 +20,7 @@ import { AnnonceManagementPageComponent } from './pages/annonce-management-page.
 import { ReservationManagementPageComponent } from './pages/reservation-management-page.component';
 import { CommentaireManagementPageComponent } from './pages/commentaire-management-page.component';
 import { NoteManagementPageComponent } from './pages/note-management-page.component';
+import { SharedPipesModule } from '../../shared/pipes/shared-pipes.module';
 
 @NgModule({
     declarations: [
@@ -45,7 +46,8 @@ import { NoteManagementPageComponent } from './pages/note-management-page.compon
         InputTextareaModule,
         InputNumberModule,
         RatingModule,
-        TooltipModule
+        TooltipModule,
+        SharedPipesModule
     ],
     providers: [EntityDataFacadeService]
 })

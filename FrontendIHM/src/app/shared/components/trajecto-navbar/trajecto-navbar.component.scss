@@ -227,8 +227,148 @@
 
 .navbar-dashboard-btn { display: inline-flex; }
 
+/* --------------------------------------------------------------------------
+   Bouton icône (thème + langue)
+   -------------------------------------------------------------------------- */
+.navbar-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 36px;
+    padding: 0 0.7rem;
+    border-radius: 22px;
+    background: transparent;
+    border: 1px solid #eef1f6;
+    color: #1a2a5e;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.navbar-icon-btn i { font-size: 0.95rem; }
+
+.navbar-icon-btn:hover {
+    background: #f3f5fb;
+    border-color: #dde2ee;
+    transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Sélecteur de langue
+   -------------------------------------------------------------------------- */
+.lang-switcher {
+    position: relative;
+}
+
+.lang-trigger .lang-current {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.lang-trigger .lang-caret {
+    font-size: 0.65rem !important;
+    color: #6a7793;
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 190px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(15, 29, 61, 0.14);
+    overflow: hidden;
+    z-index: 1100;
+    border: 1px solid #eef1f6;
+    padding: 0.35rem;
+}
+
+.lang-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border: 0;
+    background: transparent;
+    color: #0a1633;
+    font-size: 0.88rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.lang-option:hover { background: #f0f2f7; }
+.lang-option.active { background: #eef0f7; color: #1a2a5e; font-weight: 700; }
+.lang-option .lang-flag { font-size: 1.1rem; line-height: 1; }
+.lang-option .lang-label { flex: 1; }
+.lang-option .pi-check { color: #1faa66; font-size: 0.8rem; }
+
 @media (max-width: 760px) {
     .navbar-links { display: none; }
     .nav-user-name { display: none; }
     .navbar-dashboard-btn span { display: none; }
+    .navbar-icon-btn { padding: 0 0.5rem; }
+    .lang-trigger .lang-current { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Mode sombre
+   -------------------------------------------------------------------------- */
+:host-context(body.dark-mode) {
+
+    .public-navbar {
+        background: #0f1729;
+        border-bottom-color: #1c2740;
+    }
+
+    .brand-name { color: #f1f4fb; }
+    .brand-icon { background: linear-gradient(135deg, #2a3d7a, #1a2a5e); }
+
+    .navbar-links a { color: #c8d2e8; }
+    .navbar-links a:hover { color: #ffffff; border-bottom-color: #5b8def; }
+
+    .navbar-btn-login { color: #c8d2e8; }
+    .navbar-btn-login:hover { background: #1c2740; border-color: #1c2740; color: #ffffff; }
+
+    .navbar-btn-register { background: #5b8def; border-color: #5b8def; color: #ffffff; }
+    .navbar-btn-register:hover { background: #3a6fd0; border-color: #3a6fd0; }
+
+    .navbar-icon-btn {
+        color: #c8d2e8;
+        border-color: #1c2740;
+        background: #142037;
+    }
+    .navbar-icon-btn:hover { background: #1c2740; border-color: #2a3a5c; color: #ffffff; }
+
+    .lang-menu, .nav-user-menu {
+        background: #142037;
+        border-color: #1c2740;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .lang-option, .nav-user-menu .menu-link, .nav-user-menu button { color: #e6ecf8; }
+    .lang-option:hover, .nav-user-menu .menu-link:hover, .nav-user-menu button:hover { background: #1c2740; }
+    .lang-option.active { background: #1c2740; color: #ffffff; }
+    .lang-option .pi-check { color: #34d399; }
+
+    .nav-user { border-color: #1c2740; }
+    .nav-user:hover { background: #1c2740; }
+    .nav-user-name { color: #e6ecf8; }
+    .nav-user-caret { color: #c8d2e8; }
+    .nav-user-menu-header { background: #0f1729; border-bottom-color: #1c2740; }
+    .nav-user-menu-header strong { color: #f1f4fb; }
+    .nav-user-menu-header small { color: #8a98b6; }
+    .nav-user-menu button i, .nav-user-menu .menu-link i { color: #5b8def; }
+}
+
+/* --------------------------------------------------------------------------
+   RTL (arabe)
+   -------------------------------------------------------------------------- */
+:host-context(html[dir="rtl"]) {
+    .lang-menu, .nav-user-menu { right: auto; left: 0; }
+    .navbar-icon-btn .lang-caret,
+    .nav-user-caret { transform: scaleX(-1); }
 }

@@ -1,28 +1,28 @@
 <div class="dashboard-page">
     <header class="dashboard-header">
-        <h1>Bonjour {{ welcomeName }}</h1>
-        <p>Vue de pilotage Trajecto connectée au backend Laravel</p>
+        <h1>{{ 'dash.greeting' | tr }} {{ welcomeName }}</h1>
+        <p>{{ 'dash.subtitle.default' | tr }}</p>
     </header>
 
     <div class="grid" *ngIf="!loading; else dashboardLoading">
         <div class="col-12 md:col-6">
             <p-card styleClass="kpi-card">
-                <h2>Annonces actives</h2>
+                <h2>{{ 'dash.kpi.activeAds' | tr }}</h2>
                 <span class="kpi-value">{{ annoncesCount }}</span>
             </p-card>
         </div>
         <div class="col-12 md:col-6">
             <p-card styleClass="kpi-card">
-                <h2>Reservations</h2>
+                <h2>{{ 'dash.kpi.reservations' | tr }}</h2>
                 <span class="kpi-value">{{ reservationsCount }}</span>
             </p-card>
         </div>
         <div class="col-12">
             <p-card>
-                <h3>Actions rapides</h3>
+                <h3>{{ 'dash.section.quickActions' | tr }}</h3>
                 <div class="quick-actions">
-                    <button pButton type="button" label="Consulter les annonces" class="p-button-outlined" routerLink="/entities/annonces"></button>
-                    <button pButton type="button" label="Consulter les reservations" class="p-button-outlined" routerLink="/entities/reservations"></button>
+                    <button pButton type="button" [label]="'dash.cta.viewAds' | tr" class="p-button-outlined" routerLink="/entities/annonces"></button>
+                    <button pButton type="button" [label]="'dash.cta.viewReservations' | tr" class="p-button-outlined" routerLink="/entities/reservations"></button>
                 </div>
             </p-card>
         </div>
@@ -30,7 +30,7 @@
 
     <ng-template #dashboardLoading>
         <div class="dashboard-loading">
-            <p-progressSpinner strokeWidth="4" ariaLabel="Chargement dashboard"></p-progressSpinner>
+            <p-progressSpinner strokeWidth="4" [attr.ariaLabel]="'common.loading' | tr"></p-progressSpinner>
         </div>
     </ng-template>
 </div>

@@ -5,9 +5,10 @@ import { TooltipModule } from 'primeng/tooltip';
 import { TrajectoNavbarComponent } from './trajecto-navbar.component';
 import { TrajectoFooterComponent } from './trajecto-footer.component';
 import { TrajectoShellComponent } from './trajecto-shell.component';
+import { SharedPipesModule } from '../../pipes/shared-pipes.module';
 
 @NgModule({
-    imports: [CommonModule, RouterModule, TooltipModule],
+    imports: [CommonModule, RouterModule, TooltipModule, SharedPipesModule],
     declarations: [TrajectoNavbarComponent, TrajectoFooterComponent, TrajectoShellComponent],
     exports: [TrajectoNavbarComponent, TrajectoFooterComponent, TrajectoShellComponent]
 })

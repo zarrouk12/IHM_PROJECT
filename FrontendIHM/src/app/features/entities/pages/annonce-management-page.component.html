@@ -3,9 +3,9 @@
         <ng-template pTemplate="header">
             <div class="annonce-header">
                 <div>
-                    <h2>Annonces</h2>
+                    <h2>{{ 'ent.ann.title' | tr }}</h2>
                 </div>
-                <button pButton type="button" icon="pi pi-plus" label="Nouvelle annonce" (click)="openCreateDialog()"></button>
+                <button pButton type="button" icon="pi pi-plus" [label]="'ent.ann.new' | tr" (click)="openCreateDialog()"></button>
             </div>
         </ng-template>
 
@@ -22,14 +22,14 @@
         >
             <ng-template pTemplate="header">
                 <tr>
-                    <th>ID</th>
-                    <th>Ville depart</th>
-                    <th>Ville destination</th>
-                    <th>Date et heure</th>
-                    <th>Prix</th>
-                    <th>Places</th>
-                    <th>Statut</th>
-                    <th>Actions</th>
+                    <th>{{ 'ent.ann.col.id' | tr }}</th>
+                    <th>{{ 'ent.ann.col.from' | tr }}</th>
+                    <th>{{ 'ent.ann.col.to' | tr }}</th>
+                    <th>{{ 'ent.ann.col.datetime' | tr }}</th>
+                    <th>{{ 'ent.ann.col.price' | tr }}</th>
+                    <th>{{ 'ent.res.col.places' | tr }}</th>
+                    <th>{{ 'dash.col.status' | tr }}</th>
+                    <th>{{ 'common.actions' | tr }}</th>
                 </tr>
             </ng-template>
 
@@ -60,7 +60,7 @@
 
             <ng-template pTemplate="emptymessage">
                 <tr>
-                    <td colspan="8">Aucune annonce disponible.</td>
+                    <td colspan="8">{{ 'ent.ann.empty' | tr }}</td>
                 </tr>
             </ng-template>
         </p-table>
@@ -73,13 +73,13 @@
         [draggable]="false"
         [resizable]="false"
         [closable]="!saving"
-        [header]="editingAnnonceId ? 'Modifier annonce' : 'Nouvelle annonce'"
+        [header]="editingAnnonceId ? ('ent.ann.edit' | tr) : ('ent.ann.new' | tr)"
         (onHide)="closeDialog()"
     >
         <form [formGroup]="form" class="annonce-form" novalidate>
             <div class="grid">
                 <div class="col-12 md:col-6 field">
-                    <label for="conducteur_id">Conducteur</label>
+                    <label for="conducteur_id">{{ 'ent.ann.field.driver' | tr }}</label>
                     <p-dropdown
                         inputId="conducteur_id"
                         formControlName="conducteur_id"
@@ -93,7 +93,7 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="admin_id">Admin</label>
+                    <label for="admin_id">{{ 'ent.ann.field.admin' | tr }}</label>
                     <p-dropdown
                         inputId="admin_id"
                         formControlName="admin_id"
@@ -107,7 +107,7 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="ville_depart">Ville depart</label>
+                    <label for="ville_depart">{{ 'ent.ann.col.from' | tr }}</label>
                     <p-dropdown
                         inputId="ville_depart"
                         formControlName="ville_depart"
@@ -122,7 +122,7 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="ville_destination">Ville destination</label>
+                    <label for="ville_destination">{{ 'ent.ann.col.to' | tr }}</label>
                     <p-dropdown
                         inputId="ville_destination"
                         formControlName="ville_destination"
@@ -137,13 +137,13 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="date_heure">Date et heure</label>
+                    <label for="date_heure">{{ 'ent.ann.col.datetime' | tr }}</label>
                     <input id="date_heure" type="datetime-local" pInputText formControlName="date_heure" />
                     <small class="error" *ngIf="fieldError('date_heure')">{{ fieldError('date_heure') }}</small>
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="statut">Statut</label>
+                    <label for="statut">{{ 'dash.col.status' | tr }}</label>
                     <p-dropdown
                         inputId="statut"
                         formControlName="statut"
@@ -155,19 +155,19 @@
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="prix_par_place">Prix par place</label>
+                    <label for="prix_par_place">{{ 'ent.ann.field.price' | tr }}</label>
                     <p-inputNumber inputId="prix_par_place" formControlName="prix_par_place" [min]="0"></p-inputNumber>
                     <small class="error" *ngIf="fieldError('prix_par_place')">{{ fieldError('prix_par_place') }}</small>
                 </div>
 
                 <div class="col-12 md:col-6 field">
-                    <label for="nb_places">Nombre de places</label>
+                    <label for="nb_places">{{ 'ent.ann.field.places' | tr }}</label>
                     <p-inputNumber inputId="nb_places" formControlName="nb_places" [min]="1"></p-inputNumber>
                     <small class="error" *ngIf="fieldError('nb_places')">{{ fieldError('nb_places') }}</small>
                 </div>
 
                 <div class="col-12 field">
-                    <label for="conditions">Conditions</label>
+                    <label for="conditions">{{ 'ent.ann.field.conditions' | tr }}</label>
                     <textarea id="conditions" rows="3" pInputTextarea formControlName="conditions"></textarea>
                     <small class="error" *ngIf="fieldError('conditions')">{{ fieldError('conditions') }}</small>
                 </div>
@@ -175,8 +175,8 @@
         </form>
 
         <ng-template pTemplate="footer">
-            <button pButton type="button" label="Annuler" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
-            <button pButton type="button" label="Enregistrer" [loading]="saving" [disabled]="saving" (click)="saveAnnonce()"></button>
+            <button pButton type="button" [label]="'common.cancel' | tr" class="p-button-text" [disabled]="saving" (click)="closeDialog()"></button>
+            <button pButton type="button" [label]="'common.save' | tr" [loading]="saving" [disabled]="saving" (click)="saveAnnonce()"></button>
         </ng-template>
     </p-dialog>
 </div>

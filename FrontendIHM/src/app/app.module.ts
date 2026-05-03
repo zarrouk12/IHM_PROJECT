@@ -91,6 +91,7 @@ import {VirtualScrollerModule} from 'primeng/virtualscroller';
 import {AppComponent} from './app.component';
 import {AppRoutingModule} from './app-routing.module';
 import { TrajectoNavbarModule } from './shared/components/trajecto-navbar/trajecto-navbar.module';
+import { SharedPipesModule } from './shared/pipes/shared-pipes.module';
 import {AppMainComponent} from './app.main.component';
 import {AppNotfoundComponent} from './pages/app.notfound.component';
 import {AppErrorComponent} from './pages/app.error.component';
@@ -170,6 +171,7 @@ FullCalendarModule.registerPlugins([
         ReactiveFormsModule,
         AppRoutingModule,
         TrajectoNavbarModule,
+        SharedPipesModule,
         AppCodeModule,
         HttpClientModule,
         BrowserAnimationsModule,

@@ -4,6 +4,8 @@ import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../../../core/services/auth.service';
 import { AuthSession } from '../../../core/models/auth.model';
+import { ThemeService, AppTheme } from '../../../core/services/theme.service';
+import { I18nService, AppLang } from '../../../core/services/i18n.service';
 
 @Component({
     selector: 'app-trajecto-navbar',
@@ -19,10 +21,23 @@ export class TrajectoNavbarComponent implements OnInit, OnDestroy {
     userMenuOpen = false;
     isHome = false;
 
+    theme: AppTheme = 'light';
+    lang: AppLang = 'fr';
+    langMenuOpen = false;
+    readonly languages;
+
     private sub?: Subscription;
     private routerSub?: Subscription;
+    private themeSub?: Subscription;
+    private langSub?: Subscription;
 
-    constructor(private authService: AuthService, private router: Router) {
+    constructor(
+        private authService: AuthService,
+        private router: Router,
+        private themeService: ThemeService,
+        private i18nService: I18nService
+    ) {
+        this.languages = this.i18nService.available;
     }
 
     ngOnInit(): void {
@@ -31,11 +46,15 @@ export class TrajectoNavbarComponent implements OnInit, OnDestroy {
         this.routerSub = this.router.events
             .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
             .subscribe((e) => this.updateIsHome(e.urlAfterRedirects || e.url));
+        this.themeSub = this.themeService.current$.subscribe((t) => this.theme = t);
+        this.langSub = this.i18nService.current$.subscribe((l) => this.lang = l);
     }
 
     ngOnDestroy(): void {
         this.sub?.unsubscribe();
         this.routerSub?.unsubscribe();
+        this.themeSub?.unsubscribe();
+        this.langSub?.unsubscribe();
     }
 
     private updateIsHome(url: string): void {
@@ -61,14 +80,31 @@ export class TrajectoNavbarComponent implements OnInit, OnDestroy {
 
     @HostListener('document:click')
     onDocumentClick(): void {
-        if (this.userMenuOpen) {
-            this.userMenuOpen = false;
-        }
+        if (this.userMenuOpen) { this.userMenuOpen = false; }
+        if (this.langMenuOpen) { this.langMenuOpen = false; }
     }
 
     toggleUserMenu(event: MouseEvent): void {
         event.stopPropagation();
         this.userMenuOpen = !this.userMenuOpen;
+        this.langMenuOpen = false;
+    }
+
+    toggleLangMenu(event: MouseEvent): void {
+        event.stopPropagation();
+        this.langMenuOpen = !this.langMenuOpen;
+        this.userMenuOpen = false;
+    }
+
+    selectLang(event: MouseEvent, code: AppLang): void {
+        event.stopPropagation();
+        this.i18nService.setLang(code);
+        this.langMenuOpen = false;
+    }
+
+    toggleTheme(event: MouseEvent): void {
+        event.stopPropagation();
+        this.themeService.toggle();
     }
 
     goToProfile(): void {

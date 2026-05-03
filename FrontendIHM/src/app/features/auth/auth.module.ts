@@ -10,6 +10,7 @@ import { MessageModule } from 'primeng/message';
 import { AuthRoutingModule } from './auth-routing.module';
 import { LoginPageComponent } from './pages/login-page.component';
 import { RegisterPageComponent } from './pages/register-page.component';
+import { SharedPipesModule } from '../../shared/pipes/shared-pipes.module';
 
 @NgModule({
     declarations: [LoginPageComponent, RegisterPageComponent],
@@ -22,7 +23,8 @@ import { RegisterPageComponent } from './pages/register-page.component';
         DropdownModule,
         InputTextModule,
         PasswordModule,
-        MessageModule
+        MessageModule,
+        SharedPipesModule
     ]
 })
 export class AuthModule {

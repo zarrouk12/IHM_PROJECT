@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { I18nService } from '../../../core/services/i18n.service';
 
 @Component({
     selector: 'app-trajecto-footer',
@@ -7,19 +8,19 @@ import { Component } from '@angular/core';
             <div class="footer-content">
                 <div class="footer-brand">
                     <span class="footer-logo">Trajecto</span>
-                    <p class="footer-tagline">Votre plateforme de covoiturage en Tunisie.</p>
+                    <p class="footer-tagline">{{ i18n.t('footer.tagline') }}</p>
                 </div>
                 <div class="footer-columns">
                     <div class="footer-col">
-                        <h4>Navigation</h4>
+                        <h4>{{ i18n.t('footer.nav') }}</h4>
                         <ul>
-                            <li>Trajets</li>
-                            <li>Comment &ccedil;a marche</li>
-                            <li>Aide</li>
+                            <li>{{ i18n.t('nav.trips') }}</li>
+                            <li>{{ i18n.t('nav.how') }}</li>
+                            <li>{{ i18n.t('nav.help') }}</li>
                         </ul>
                     </div>
                     <div class="footer-col">
-                        <h4>Contact</h4>
+                        <h4>{{ i18n.t('footer.contact') }}</h4>
                         <ul>
                             <li>contact&#64;trajecto.tn</li>
                             <li>+216 71 100 200</li>
@@ -28,7 +29,7 @@ import { Component } from '@angular/core';
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom">&copy; {{ year }} Trajecto &mdash; Tous droits r&eacute;serv&eacute;s</div>
+            <div class="footer-bottom">&copy; {{ year }} Trajecto &mdash; {{ i18n.t('footer.rights') }}</div>
         </footer>
     `,
     styles: [`
@@ -95,4 +96,5 @@ import { Component } from '@angular/core';
 })
 export class TrajectoFooterComponent {
     year = new Date().getFullYear();
+    constructor(public i18n: I18nService) {}
 }

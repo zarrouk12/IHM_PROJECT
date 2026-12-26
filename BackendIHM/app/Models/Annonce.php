@@ -57,4 +57,26 @@ class Annonce extends Model
     {
         return $this->hasMany(Commentaire::class);
     }
+
+    /**
+     * Motif de refus d'une reservation, ou null si elle est possible.
+     * Les reservations annulees ou refusees ne bloquent aucune place.
+     */
+    public function motifRefusReservation(int $places, int $passagerId, ?int $ignorerId = null): ?string
+    {
+        $actives = $this->reservations()
+            ->whereNotIn('statut', ['annulee', 'refusee'])
+            ->when($ignorerId, fn ($query) => $query->whereKeyNot($ignorerId))
+            ->get();
+
+        if ($actives->contains('passager_id', $passagerId)) {
+            return 'Vous avez deja une reservation pour cette annonce.';
+        }
+
+        if ($places > $this->nb_places - $actives->sum('nb_places_reservees')) {
+            return 'Le nombre de places demande depasse les places disponibles.';
+        }
+
+        return null;
+    }
 }

@@ -15,7 +15,7 @@ class UpdateNoteRequest extends FormRequest
     {
         return [
             'evalue_id' => ['sometimes', 'required', 'integer', 'exists:users,id'],
-            'valeur' => ['sometimes', 'required', 'integer', 'min:0'],
+            'valeur' => ['sometimes', 'required', 'integer', 'min:1', 'max:5'],
             'commentaire' => ['sometimes', 'nullable', 'string'],
         ];
     }

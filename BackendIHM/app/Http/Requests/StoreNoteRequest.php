@@ -15,7 +15,7 @@ class StoreNoteRequest extends FormRequest
     {
         return [
             'evalue_id' => ['required', 'integer', 'exists:users,id'],
-            'valeur' => ['required', 'integer', 'min:0'],
+            'valeur' => ['required', 'integer', 'min:1', 'max:5'],
             'commentaire' => ['nullable', 'string'],
         ];
     }

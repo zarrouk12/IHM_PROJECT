@@ -14,6 +14,7 @@ use App\Models\Annonce;
 use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AnnonceController extends Controller
 {
@@ -135,18 +136,25 @@ class AnnonceController extends Controller
         if ($places < 1) {
             return $this->errorResponse('Le nombre de places est obligatoire.', 422);
         }
-        if ($places > (int) $annonce->nb_places) {
-            return $this->errorResponse('Le nombre de places demande depasse les places disponibles.', 422);
+        $resultat = DB::transaction(function () use ($annonce, $user, $places) {
+            // Verrou : deux passagers ne peuvent pas prendre la derniere place en meme temps.
+            $motif = Annonce::query()->lockForUpdate()->findOrFail($annonce->id)
+                ->motifRefusReservation($places, $user->id);
+
+            return $motif ?? Reservation::create([
+                'annonce_id' => $annonce->id,
+                'passager_id' => $user->id,
+                'date_reservation' => now(),
+                'nb_places_reservees' => $places,
+                'statut' => 'en_attente',
+            ]);
+        });
+
+        if (is_string($resultat)) {
+            return $this->errorResponse($resultat, 422);
         }
 
-        $reservation = Reservation::create([
-            'annonce_id' => $annonce->id,
-            'passager_id' => $user->id,
-            'date_reservation' => now(),
-            'nb_places_reservees' => $places,
-            'statut' => 'en_attente',
-        ]);
-
+        $reservation = $resultat;
         $reservation->load(['annonce', 'passager']);
 
         return $this->successResponse((new ReservationResource($reservation))->resolve(), 'Reservation confirmee avec succes.', 201);

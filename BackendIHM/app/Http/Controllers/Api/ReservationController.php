@@ -8,9 +8,11 @@ use App\Http\Requests\StoreReservationRequest;
 use App\Http\Requests\UpdateReservationRequest;
 use App\Http\Resources\ReservationCollection;
 use App\Http\Resources\ReservationResource;
+use App\Models\Annonce;
 use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReservationController extends Controller
 {
@@ -74,7 +76,20 @@ class ReservationController extends Controller
         $payload['statut'] = $payload['statut'] ?? 'en_attente';
         $payload['date_reservation'] = $payload['date_reservation'] ?? now();
 
-        $reservation = Reservation::create($payload);
+        $resultat = DB::transaction(function () use ($payload) {
+            $annonce = Annonce::query()->lockForUpdate()->findOrFail($payload['annonce_id']);
+            $motif = $annonce->statut !== 'ouverte'
+                ? 'Cette annonce n est plus disponible a la reservation.'
+                : $annonce->motifRefusReservation((int) $payload['nb_places_reservees'], (int) ($payload['passager_id'] ?? 0));
+
+            return $motif ?? Reservation::create($payload);
+        });
+
+        if (is_string($resultat)) {
+            return $this->errorResponse($resultat, 422);
+        }
+
+        $reservation = $resultat;
         $reservation->load($this->relations);
 
         return $this->successResponse((new ReservationResource($reservation))->resolve(), 'Reservation creee avec succes.', 201);
@@ -99,7 +114,32 @@ class ReservationController extends Controller
             }
         }
 
-        $reservation->update($request->validated());
+        $payload = $request->validated();
+        $motif = DB::transaction(function () use ($reservation, $payload) {
+            $statut = $payload['statut'] ?? $reservation->statut;
+
+            if (! in_array($statut, ['annulee', 'refusee'], true)) {
+                $motif = Annonce::query()->lockForUpdate()
+                    ->findOrFail($payload['annonce_id'] ?? $reservation->annonce_id)
+                    ->motifRefusReservation(
+                        (int) ($payload['nb_places_reservees'] ?? $reservation->nb_places_reservees),
+                        (int) ($payload['passager_id'] ?? $reservation->passager_id),
+                        $reservation->id
+                    );
+
+                if ($motif !== null) {
+                    return $motif;
+                }
+            }
+
+            $reservation->update($payload);
+
+            return null;
+        });
+
+        if ($motif !== null) {
+            return $this->errorResponse($motif, 422);
+        }
 
         return $this->successResponse((new ReservationResource($reservation->fresh()->load($this->relations)))->resolve(), 'Reservation mise a jour avec succes.');
     }
